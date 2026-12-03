@@ -25,7 +25,7 @@ CLIENTS = [
     ("OTO", None, "wm wm--bold"), ("Dukkanah", "dukkanah.svg", ""), ("Bondai", "bondai.png", "logo--mark"),
     ("Kinas", "kinas.svg", ""), ("Youmna", None, "wm wm--serif"), ("Rafraf", "rafraf.png", "logo--tall"),
     ("Salis", "salis.png", "logo--tall"), ("Panda Voice-over", "panda.png", "logo--tall"), ("Denaj", "denaj.svg", ""),
-    ("Trading Planner", None, "wm wm--serif"), ("Metro Defits", "metro.svg", "logo--mark"), ("Qeema Voice", None, "wm wm--ar"),
+    ("Trading Planner", None, "wm wm--serif"), ("Metro Defits", "metro-defits.png", "logo--mark"), ("Qeema Voice", None, "wm wm--ar"),
     ("UX Waves", None, "wm"),
 ]
 
