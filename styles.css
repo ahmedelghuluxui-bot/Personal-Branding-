@@ -174,7 +174,7 @@ button { font: inherit; }
 .ab__ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--paper-2); margin-bottom: auto; }
 .ab--intro { grid-column: span 2; grid-row: span 2; background: var(--ink); color: var(--paper); border: 0; justify-content: space-between; padding: 40px; }
 .ab .ab__big { font-size: clamp(26px, 2.8vw, 38px); line-height: 1.2; color: var(--paper); letter-spacing: -0.02em; font-weight: 500; }
-.ab__route { display: flex; align-items: center; gap: 14px; font-size: clamp(34px, 4vw, 56px); font-weight: 700; letter-spacing: -0.04em; color: var(--paper) !important; }
+.ab .ab__route { display: flex; flex-wrap: wrap; line-height: 1; align-items: center; gap: 14px; font-size: clamp(34px, 4vw, 56px); font-weight: 700; letter-spacing: -0.04em; color: var(--paper) !important; }
 .ab__route span { color: var(--blue); display: inline-flex; }
 .ab__route .ico { width: 1em; height: 1em; }
 .ab--test { background: var(--blue); border: 0; color: #fff; }
@@ -309,6 +309,7 @@ button { font: inherit; }
   .stats { grid-template-columns: 1fr 1fr; }
   .about-grid { grid-template-columns: 1fr 1fr; }
   .ab--tools, .ab--lang { grid-column: span 1; }
+  .ab--intro { grid-row: auto; gap: 48px; min-height: 0; }
   .services { grid-template-columns: 1fr 1fr; }
   .process { grid-template-columns: repeat(3, 1fr); row-gap: 36px; }
   .process::before, .process::after { display: none; }
