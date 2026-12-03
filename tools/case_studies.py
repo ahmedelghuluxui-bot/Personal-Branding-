@@ -15,6 +15,16 @@ P = [
   extra=[("wide","comp","From benchmarks to website decisions: what each competitor does well, and what the site should take from it."),("tall","persona","One of the research personas: a founder whose support needs change around launches."),("tall","journey","Her journey with Youmna, from first visit to deciding if it's working.")],
   decisions=[("Research before pixels","Every section on the homepage traces back to a persona need or a competitor gap, so nothing is there just to fill space."),("One question per step","The form asks one thing at a time and explains why, so a busy leader can finish it in about a minute."),("Trust, said plainly","Boundaries, privacy and access get their own section, because handing over an inbox is the biggest worry people raised.")],
   outcome="Research, a design system and a full website design for desktop, iPad and mobile, with the Arabic version in progress."),
+ dict(slug="twe", name="Twe", tag="Mobile app · Careers for students", color="#F5B700", concept=False,
+  summary="A social career app where students find jobs, internships and scholarships, apply in a few taps, and follow the companies and groups that matter to them.",
+  meta=[("Industry","Careers & education"),("Platform","iOS & Android"),("My role","UX/UI designer"),("Users","Students, companies and sponsors"),("Delivered","Onboarding, full app UI, prototype")],
+  challenge="Students hear about opportunities in scattered places: social feeds, group chats, university boards. Twe brings them into one app that feels as familiar as a social network, while giving companies and sponsors a simple way to post jobs and scholarships and see who applied.",
+  approach="I designed two sides of the same app. Students get a social home feed, a Discover tab for jobs and scholarships with quick filters, saved and applied lists, and a dashboard that shows who viewed their profile. Companies and sponsors get pages, groups, and a step-by-step flow to create an opportunity. A bright yellow keeps the main action obvious on every screen.",
+  steps=["Onboarding for students","Social home feed and company pages","Discover jobs and scholarships, with filters","Easy apply with saved CVs and portfolios","Dashboard, job history, groups and sponsor flows"],
+  gallery=[("phones",["home","discover","job","apply"],"The home feed, Discover with jobs and scholarships, an opportunity page, and applying with a saved profile."),("phones",["dash","applied","saved","filter"],"A dashboard of profile views and applications, job history, saved opportunities, and filters."),("phones",["create","page","groups"],"For sponsors and companies: creating a scholarship, a company page, and groups.")],
+  extra=[("wide","onboarding","Onboarding: match with jobs, find scholarships, and show your skills.")],
+  decisions=[("Apply with what you have","Easy Apply lets students pick one of their saved profiles, each with its CV and portfolio, instead of filling a form every time."),("Social, but for careers","Stories, a feed and company pages make the app feel familiar, so students come back for more than one search."),("Proof that it's working","The dashboard shows profile views and applications this week, so students can see their effort paying off.")],
+  outcome="A complete mobile app design for students, companies and sponsors, from onboarding to applying and managing opportunities."),
  dict(slug="delivery", name="Delivery App", tag="Mobile app · UAE", color="#8E4FB5", concept=False,
   summary="An Arabic-first delivery app for Dubai that lets people send anything across the city, or have a courier shop for them.",
   meta=[("Client","Startup in the UAE, via Upwork"),("Industry","Delivery & logistics"),("Platform","iOS & Android"),("My role","UX/UI designer, end to end"),("Year","2022"),("Delivered","Wireframes, UI, driver app, illustrations, social posts")],
@@ -341,7 +351,7 @@ def audit_page(nxt):
   </main>
   {FOOT}'''
 
-ORDER = ['youmna', 'ux-audit', 'metro-defits', 'qeema-voice', 'nojeeb', 'pulse-iot', 'aqar-bot', 'dukkanah', 'kinas', 'gifting', 'delivery', 'salis']  # newest first
+ORDER = ['youmna', 'ux-audit', 'metro-defits', 'qeema-voice', 'nojeeb', 'pulse-iot', 'aqar-bot', 'twe', 'dukkanah', 'kinas', 'gifting', 'delivery', 'salis']  # newest first
 _by = {p["slug"]: p for p in P + [AUDIT]}
 ALL = [_by[k] for k in ORDER]
 for i, p in enumerate(ALL):

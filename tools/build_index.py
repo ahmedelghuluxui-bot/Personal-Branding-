@@ -17,6 +17,7 @@ WORK = [
     ("nojeeb", "Nojeeb", "Homework help from real teachers", "mobile", ["Mobile", "Brand"], False),
     ("pulse-iot", "Pulse IoT", "Live corrosion monitoring for bridges and ports", "web", ["Web & mobile", "Design system"], False),
     ("aqar-bot", "Aqar bot", "Buy or sell property by chatting", "mobile", ["Mobile & dashboard", "Arabic RTL"], False),
+    ("twe", "Twe", "Jobs and scholarships for students", "mobile", ["Mobile", "Social"], False),
     ("dukkanah", "Dukkanah", "An online home for handmade goods", "web", ["Responsive web", "Design system"], False),
     ("kinas", "Kinas", "Plant trees and join volunteer events", "mobile", ["Mobile", "Arabic & English"], False),
     ("gifting", "Gifting App", "Group gifts, split in a few taps", "mobile", ["Mobile", "Payments"], False),
@@ -24,12 +25,11 @@ WORK = [
     ("salis", "Salis", "Website for an Arabic school for kids", "web", ["Website", "Education"], False),
 ]
 
-FEATURED = {"youmna", "pulse-iot", "nojeeb", "twe-onboarding"}
+FEATURED = {"youmna", "pulse-iot", "nojeeb", "twe"}
 
 # Shots: smaller pieces that are not full case studies (slug, title, line, tags)
 SHOTS = [
     ("roadz-onboarding", "Roadz · Onboarding", "Roadside-assistance app onboarding", ["Mobile", "Illustration"]),
-    ("twe-onboarding", "Twe · Onboarding", "Career app onboarding for students", ["Mobile"]),
 ]
 
 # Clients: (name, logo file or None for a wordmark, css class)
