@@ -27,6 +27,7 @@ CLIENTS = [
     ("Salis", "salis.png", "logo--tall"), ("Panda Voice-over", "panda.png", "logo--tall"), ("Denaj", "denaj.svg", ""),
     ("Metro Defits", "metro-defits.png", "logo--mark"), ("Qeema Voice", "qeema.png", ""),
     ("UX Waves", "uxwaves.png", "logo--tall"),
+    ("Aqar bot", "aqar.png", ""), ("Nojeeb", "nojeeb.svg", "logo--tall"), ("Pulse IoT", "pulse.svg", "logo--mark"),
 ]
 
 SERVICES = [
