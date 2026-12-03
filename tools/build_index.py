@@ -17,7 +17,7 @@ WORK = [
     ("salis", "Salis", "Website for an Arabic school for kids", "web", ["Website", "Education"], False),
     ("aqar-bot", "Aqar bot", "Buy or sell property by chatting", "mobile", ["Mobile & dashboard", "Arabic RTL"], False),
     ("nojeeb", "Nojeeb", "Homework help from real teachers", "mobile", ["Mobile", "Brand"], False),
-    ("pulse-iot", "Pulse IoT", "Design system for an IoT platform", "web", ["Design system", "Light & dark"], False),
+    ("pulse-iot", "Pulse IoT", "Live corrosion monitoring for bridges and ports", "web", ["Web & mobile", "Design system"], False),
     ("ux-audit", "Children's clinic UX audit", "18 findings · WCAG 2.2 · Dubai", "audit", ["Audit", "Healthcare"], False),
     ("metro-defits", "Metro Defits", "Strip-out contractor, Melbourne", "web", ["Website", "HTML build"], True),
     ("qeema-voice", "Qeema Voice", "Arabic voice-over marketplace", "web", ["Website", "Arabic RTL"], True),
