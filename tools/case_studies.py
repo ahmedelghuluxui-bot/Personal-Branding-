@@ -55,6 +55,36 @@ P = [
   extra=[],
   decisions=[("Lead with the free test","'Book a placement test' is the first step on the Get Started page, so trying Salis costs a parent nothing."),("Show the classroom","Real photos of children learning do more for trust than illustrations or stock images."),("Answer before they ask","Fees, schedule and what happens after registering are on the page, not hidden behind a contact form.")],
   outcome="A five-page website in English with an Arabic version, designed for parents to understand the school and sign up."),
+ dict(slug="aqar-bot", name="Aqar bot", tag="Mobile app & dashboard · Arabic", color="#34B233", concept=False,
+  summary="A chat-first real-estate assistant for Saudi Arabia that connects buyers and sellers with licensed brokers, plus the dashboard that runs it.",
+  meta=[("Industry","Real estate"),("Market","Saudi Arabia"),("Platform","iOS & Android, web dashboard"),("My role","UX/UI designer"),("Language","Arabic RTL"),("Delivered","Brand, mobile UI, admin dashboard")],
+  challenge="Listing or finding a property usually means long forms and phone calls with brokers you don't know. Aqar bot wanted people to just say what they need, sell, buy or something else, and get matched with licensed brokers through a guided chat. The team behind it also needed one place to watch offers, requests, brokers and customers.",
+  approach="I designed the app around a single conversation: three big choices on the welcome screen, a phone number and code to sign in, and a bot that asks the next question instead of showing a form. Brokers get their own side: a menu for their listings and a list of interest areas they can manage. On the web, I designed an Arabic admin dashboard with counts for each part of the business and a detail table for each.",
+  steps=["Brand mark and green palette","Chat-first flow for selling and buying","Phone and code sign-in","Broker menu and areas of interest","Admin dashboard: overview, tables, reports"],
+  gallery=[("phones",["splash","home","phone","otp"],"Welcome, the three starting choices in chat, and sign-in by phone and code."),("phones",["menu","interests"],"The broker's menu and the areas they cover."),("wide",["dash1"],"Dashboard overview: offers, requests, deals, customers and brokers, with activity over time.")],
+  extra=[("wide","dash2","A detail table with filters, built for long lists of records."),("wide","dash3","Reports view with trends for each part of the business.")],
+  decisions=[("Talk, don't fill in","Every flow starts as a chat with a few clear choices, so a seller never faces a long form on the first screen."),("Sign in with a phone","A phone number and a four-digit code is how people already sign in to apps in Saudi Arabia, so there's no password to forget."),("One overview for the team","The dashboard opens with a count for each part of the business, and every card leads to its full table.")],
+  outcome="A complete Arabic app design for customers and brokers, and an admin dashboard for the team that runs it."),
+ dict(slug="nojeeb", name="Nojeeb", tag="Mobile app & brand · Education", color="#1F3350", concept=False,
+  summary="A homework-help app where students ask a question and get a verified answer from a real teacher, in text or video.",
+  meta=[("Industry","Education"),("Platform","iOS & Android"),("My role","Brand and UX/UI designer"),("Users","Students and teachers"),("Delivered","Logo and brand guide, app UI for both sides")],
+  challenge="Students want help fast, but they also want to trust the answer. Nojeeb pays teachers per answer, so the app had to make asking easy for students, make answering worth it for teachers, and keep coins, prices and earnings clear on both sides.",
+  approach="I started with the brand: a mark built on a clear grid, its variations and colour rules. Then I designed the student flow from asking to rating: write the question, pick the subject and topic, choose a text or video answer, read it, and say whether it helped. Teachers get a question bank by subject and an earnings screen with what's available, pending and paid out.",
+  steps=["Logo, construction grid, variations and colour rules","Onboarding and home","Ask a question: subject, topic, answer format","Answer, follow-up and rating","Question bank, coins and teacher earnings"],
+  gallery=[("phones",["onb","home","add","format"],"Onboarding, the home screen, asking a question, and choosing a text or video answer."),("phones",["answered","rating","bank"],"Reading the answer, rating it, and the teacher's question bank by subject."),("phones",["coins","earn"],"Buying coins, and the teacher's earnings with every transaction listed.")],
+  extra=[("wide","logo","The primary logo."),("wide","construction","The grid the mark is built on."),("wide","variations","Logo variations for different sizes and backgrounds."),("wide","colors","Rules for using the logo on colour.")],
+  decisions=[("Price shown on the button","'Send question, 5 coins' puts the cost on the action itself, so nobody is surprised after they tap."),("Text or video, with the trade-off","Each answer format shows how long it takes, so students pick between speed and detail knowingly."),("Did this help?","Every answer ends with 'Yes, it's clear' or 'I still need help', which opens a follow-up instead of a dead end.")],
+  outcome="A brand guide and a complete app design for students and teachers, covering asking, answering, payments and earnings."),
+ dict(slug="pulse-iot", name="Pulse IoT", tag="Design system & company profile", color="#1F2A44", concept=False,
+  summary="A design system for an IoT monitoring platform, and a printed company profile for Pulse IoT Technologies in Dubai.",
+  meta=[("Client","Pulse IoT Technologies, Dubai"),("Industry","IoT, infrastructure monitoring"),("Platform","Web platform and print"),("My role","Product and visual designer"),("Delivered","Design system foundations and components, company profile")],
+  challenge="Pulse IoT builds sensors that watch for corrosion inside concrete structures like bridges, ports and tunnels. They needed two things: a consistent set of building blocks for their monitoring platform, and a company profile that explains a technical product to engineers, owners and investors.",
+  approach="For the platform, I set up the foundations first, colours, type and spacing, then the components a dashboard leans on: buttons, inputs, tabs, dropdowns, badges, alerts and a compact side bar. For the profile, I wrote the page structure around the questions a buyer asks: what problem you solve, where it applies, how the technology works and why it fits the region, and gave it a dark navy and orange look that matches the brand.",
+  steps=["Foundations: colour, type, spacing","Core components and their states","Navigation: compact side bar","Company profile structure","Profile layout and visuals"],
+  gallery=[("wide",["ds"],"Design system: colours, buttons, alerts and inputs."),("wide",["ds-btn"],"Buttons in every size and state."),("wide",["profile1"],"Company profile: cover, target sectors, and the problem Pulse solves."),("wide",["profile2"],"Company profile: the technology, what sets Pulse apart, and its fit with UAE Vision 2031.")],
+  extra=[],
+  decisions=[("States before screens","Components were drawn with their states, like disabled and error, so developers don't have to guess."),("Alerts that say how serious","Success, info, warning and error alerts each have their own colour and icon, which matters on a platform that reports structural risk."),("Explain it to a non-engineer","The profile leads with the problem in plain words before it gets to sensors and cloud data.")],
+  outcome="A component library for the Pulse platform, and a multi-page company profile ready for print and PDF."),
  dict(slug="metro-defits", name="Metro Defits", tag="Website redesign · Concept", color="#1B1F3C", concept=True,
   summary="A homepage redesign for a Melbourne strip-out contractor, built around getting a quote and showing proof of work.",
   meta=[("Type","Redesign concept"),("Industry","Construction services, Australia"),("Platform","Responsive website"),("My role","UX/UI design and HTML build"),("Delivered","Homepage design, desktop and mobile, built in HTML/CSS")],
@@ -301,7 +331,7 @@ def audit_page(nxt):
   </main>
   {FOOT}'''
 
-ALL = P[:5] + [AUDIT] + P[5:]
+ALL = P[:8] + [AUDIT] + P[8:]
 for i, p in enumerate(ALL):
     nxt = ALL[(i + 1) % len(ALL)]
     out = audit_page(nxt) if p is AUDIT else page(p, nxt)

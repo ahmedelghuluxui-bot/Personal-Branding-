@@ -15,20 +15,18 @@ WORK = [
     ("kinas", "Kinas", "Plant trees and join volunteer events", "mobile", ["Mobile", "Arabic & English"], False),
     ("gifting", "Gifting App", "Group gifts, split in a few taps", "mobile", ["Mobile", "Payments"], False),
     ("salis", "Salis", "Website for an Arabic school for kids", "web", ["Website", "Education"], False),
+    ("aqar-bot", "Aqar bot", "Buy or sell property by chatting", "mobile", ["Mobile & dashboard", "Arabic RTL"], False),
+    ("nojeeb", "Nojeeb", "Homework help from real teachers", "mobile", ["Mobile", "Brand"], False),
+    ("pulse-iot", "Pulse IoT", "Design system and company profile", "web", ["Design system", "Print"], False),
     ("ux-audit", "Children's clinic UX audit", "18 findings · WCAG 2.2 · Dubai", "audit", ["Audit", "Healthcare"], False),
     ("metro-defits", "Metro Defits", "Strip-out contractor, Melbourne", "web", ["Website", "HTML build"], True),
     ("qeema-voice", "Qeema Voice", "Arabic voice-over marketplace", "web", ["Website", "Arabic RTL"], True),
 ]
 
-FEATURED = {"delivery", "dukkanah", "kinas", "pulse-design-system"}
+FEATURED = {"delivery", "dukkanah", "aqar-bot", "nojeeb"}
 
 # Shots: smaller pieces that are not full case studies (slug, title, line, tags)
 SHOTS = [
-    ("aqar-dashboard", "Aqar bot · Dashboard", "Admin dashboard for an Arabic real-estate bot", ["Web", "Arabic RTL"]),
-    ("aqar-mobile", "Aqar bot · Mobile", "Chat-first flow to buy or sell property", ["Mobile", "Arabic RTL"]),
-    ("nojeeb-brand", "Nojeeb · Brand", "Logo and brand guidelines for a tutoring app", ["Branding", "Logo"]),
-    ("pulse-design-system", "Pulse IoT · Design system", "Components and tokens for an IoT platform", ["Design system"]),
-    ("pulse-profile", "Pulse IoT · Company profile", "Print profile for a Dubai IoT company", ["Print", "Marketing"]),
     ("roadz-onboarding", "Roadz · Onboarding", "Roadside-assistance app onboarding", ["Mobile", "Illustration"]),
     ("twe-onboarding", "Twe · Onboarding", "Career app onboarding for students", ["Mobile"]),
 ]
