@@ -500,7 +500,7 @@ body[data-page="work"] #work { padding-top: 140px; }
 .cs-outcome .cs-big { max-width: 36ch; }
 .cs-note { margin-top: 20px; font-size: 15px; color: var(--muted); padding: 12px 16px; border: 1px dashed var(--line); border-radius: 12px; display: inline-block; }
 
-.cs-next { padding: 72px 0 0; }
+.cs-next { padding: 72px 0 112px; }
 .cs-next__link { display: grid; gap: 8px; text-decoration: none; padding: 40px; border-radius: 32px; background: var(--c); color: #fff; transition: transform .2s; }
 .cs-next__link:hover { transform: translateY(-4px); }
 .cs-next__link .label { color: rgba(255,255,255,.7); }
@@ -539,6 +539,7 @@ body[data-page="work"] #work { padding-top: 140px; }
   .phones--2, .phones--3, .phones--4, .phones--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .phone { border-radius: 18px; }
   .browser-pair, .findings { grid-template-columns: 1fr; }
+  .cs-next { padding: 56px 0 72px; }
   .cs-next__link { padding: 28px; border-radius: 24px; }
   .audit-stat { padding: 24px 20px; }
 }
