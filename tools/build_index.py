@@ -6,7 +6,7 @@ e = html.escape
 WHATSAPP = "https://wa.me/970597741745?text=" + "Hi%20Ahmed%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project."
 EMAIL = "ahmedelghuluxui@gmail.com"
 # Swap for a Calendly / Google Calendar booking link when ready
-BOOKING = "https://wa.me/970597741745?text=" + "Hi%20Ahmed%2C%20I%27d%20like%20to%20book%20a%20meeting%20about%20a%20project.%20When%20are%20you%20free%3F"
+BOOKING = "https://calendly.com/ahmedelghuluxui/new-meeting"
 
 # (slug, name, one-liner, category, tags, concept)
 WORK = [
@@ -309,7 +309,7 @@ PAGE = f'''<!DOCTYPE html>
           <p class="contact__lead">Pick whatever's easiest. I reply within 24 hours.</p>
           <div class="ways">
             <a class="way way--wa" href="{WHATSAPP}" rel="noopener"><span class="way__ico">{icon("wa", 24)}</span><span class="way__txt"><b>Chat on WhatsApp</b><span>Fastest way to reach me</span></span><span class="way__go">{icon("arrow", 20)}</span></a>
-            <a class="way" href="{BOOKING}" rel="noopener"><span class="way__ico">{icon("cal", 24)}</span><span class="way__txt"><b>Book a meeting</b><span>A 30-minute video call to talk it through</span></span><span class="way__go">{icon("arrow", 20)}</span></a>
+            <a class="way" href="{BOOKING}" rel="noopener"><span class="way__ico">{icon("cal", 24)}</span><span class="way__txt"><b>Book a meeting</b><span>A free 15-minute call on Calendly</span></span><span class="way__go">{icon("arrow", 20)}</span></a>
             <div class="way"><span class="way__ico">{icon("mail", 24)}</span><span class="way__txt"><b><a href="mailto:{EMAIL}">{EMAIL}</a></b><span>Best for briefs and files</span></span><button class="copy" data-copy="{EMAIL}" type="button">Copy</button></div>
           </div>
           <ol class="next">
