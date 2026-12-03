@@ -1,0 +1,277 @@
+"""Generates work/<slug>.html case-study pages from the data below.
+Run: python3 tools/case_studies.py"""
+import html, os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+e = html.escape
+
+P = [
+ dict(slug="delivery", name="Delivery App", tag="Mobile app · UAE", color="#8E4FB5", concept=False,
+  summary="An Arabic-first delivery app for Dubai that lets people send anything across the city, or have a courier shop for them.",
+  meta=[("Client","Startup in the UAE, via Upwork"),("Industry","Delivery & logistics"),("Platform","iOS & Android"),("My role","UX/UI designer, end to end"),("Year","2022"),("Delivered","Wireframes, UI, driver app, illustrations, social posts")],
+  challenge="The client wanted one app for two everyday jobs: sending a parcel from A to B, and asking someone to buy and bring something. Their users are Arabic speakers in Dubai who order on the move, so every step had to work right-to-left, one-handed, and with the least typing possible.",
+  approach="I mapped both flows before touching UI: request, pickup and drop-off on a map, price estimate, matching a courier, live tracking and rating. Then I wireframed the customer app and a separate driver side, tested the order flow on paper with the client, and moved to a friendly visual language with custom illustrations.",
+  steps=["Flow mapping for 'send anything' and 'shop for me'","Low-fi wireframes for customer and driver apps","Visual design system: colour, type, components","High-fidelity UI in Arabic (RTL)","Onboarding illustrations and launch social posts"],
+  gallery=[("phones",["home","send","orders","onboarding"],"Home with the two core services, a map-first request screen, order history with clear status colours, and onboarding.")],
+  extra=[("wide","mock2","Presentation shots used for the client's launch posts.")],
+  decisions=[("Two services, one home","The home screen leads with two big cards, 'We shop for you' and 'We deliver your item', so people start the right flow in one tap."),("Map first, typing last","Pickup and drop-off are set on the map with search as a fallback, and the estimated distance and price show before the order is placed."),("Status you can read at a glance","Orders use colour plus words (delivered, cancelled, active), so status is clear without relying on colour alone.")],
+  outcome="A complete customer and driver app in Arabic, a component-based style guide, and a set of illustrations and posts the client used for launch."),
+ dict(slug="kinas", name="Kinas", tag="Mobile app · Arabic & English", color="#1E7A3E", concept=False,
+  summary="A bilingual app that turns planting trees and volunteering into something people can track, share and compete on.",
+  meta=[("Client","Kinas, environmental initiative"),("Industry","Environment & volunteering"),("Platform","iOS & Android"),("My role","UX/UI designer, brand to UI"),("Language","Arabic and English"),("Delivered","Brand identity, wireframes, UI in two languages")],
+  challenge="Kinas plants trees and runs volunteer programmes. They wanted people to see the trees they planted, request volunteer hours, and stay motivated over time. The app had to feel at home in Arabic and English, and be simple enough for first-time volunteers.",
+  approach="I started with the brand: a green, earthy palette, tints for UI states and an icon set. From there I designed the core loop: scan a tree's QR code, see its details, log it to your profile, and climb the leaderboard. Every screen was built in English and then mirrored properly for Arabic.",
+  steps=["Brand identity: logo use, palette, tints, iconography","User flows for onboarding, QR scan, volunteering","Wireframes for all core screens","High-fidelity UI in English","Full Arabic RTL version"],
+  gallery=[("phones",["onboarding","home","qr","packages"],"Onboarding with the mission, the leaderboard home, QR scanning, and a tree's detail page."),("phones",["home2","profile"],"The Arabic home and the profile with volunteer-hour requests.")],
+  extra=[],
+  decisions=[("A reason to come back","A leaderboard of trees planted gives volunteers a simple, social goal on the home screen."),("Scan, don't search","Each tree has a QR code, so people reach its page in one step instead of searching a list."),("Real RTL, not a flip","The Arabic version was laid out on its own, with icons, numbers and navigation order checked for right-to-left reading.")],
+  outcome="A brand system and a complete bilingual app design, ready for development in Arabic and English."),
+ dict(slug="dukkanah", name="Dukkanah", tag="E-commerce · Responsive web", color="#2F4A3E", concept=False,
+  summary="An online marketplace for artisanal, heritage-inspired products from the region, with customisable items and a fast checkout.",
+  meta=[("Client","Dukkanah, UAE"),("Industry","E-commerce"),("Platform","Responsive website"),("My role","UX/UI designer"),("Delivered","Wireframes, UI, design system, account area")],
+  challenge="Dukkanah sells handmade and heritage-inspired pieces, many of which can be customised. The store had to show craft and story like a boutique, while still letting people filter, compare and check out as quickly as a big marketplace.",
+  approach="I wireframed the full shopping journey first: home, category, product, cart, a three-step checkout and the account area. Once the client approved the structure, I built a small design system (buttons, tags, labels, product cards) and designed every page on top of it.",
+  steps=["Information architecture and approved wireframes","Design system: buttons, tags, labels, cards","Home, shop and product pages","Cart and three-step checkout","Account, orders, wishlist and empty states"],
+  gallery=[("web",["home"],"Homepage: story-led hero, shop by category, and featured collections."),("web2",["shop","product"],"Shop grid with filters, and a product page with options, customisation and reviews."),("web",["checkout"],"Checkout in three clear steps, with saved locations and a live order summary.")],
+  extra=[("wide","ds","The design system the store is built from.")],
+  decisions=[("Three steps to pay","Shipping, payment and review, with progress always visible, so buyers know how far they are from done."),("Customisable at a glance","Products that can be personalised carry a 'Customizable' tag on the card, before the buyer opens the page."),("Built from components","A shared set of buttons, tags and cards kept dozens of pages consistent and quick for developers to build.")],
+  outcome="A full responsive store design with its own component library, covering browsing, buying and the account area."),
+ dict(slug="gifting", name="Gifting App", tag="Mobile app · Social gifting", color="#E94F97", concept=False,
+  summary="A social gifting app where friends follow each other's occasions, build wish lists and split the cost of a gift.",
+  meta=[("Industry","Social & e-commerce"),("Platform","iOS & Android"),("My role","UX/UI designer"),("Delivered","Wireframes, in-app UI, share and cash-fund flows")],
+  challenge="Group gifts usually mean a chat thread, a spreadsheet and someone chasing payments. The client wanted an app that knows the occasions coming up, suggests gifts, and lets friends chip in without awkward money talk, including friends who don't have the app yet.",
+  approach="I designed three connected flows: the in-app experience (events, calendar, marketplace, wish lists), sharing a gift outside the app, and adding money to a cash fund from a shared link. Splitting a gift got the most iteration: pay as you go, split equally, or set custom shares.",
+  steps=["Wireframes for the full app","Events, calendar and contacts","Marketplace and product pages","Split-payment and cash-fund flows","Out-of-app share and pay flows"],
+  gallery=[("phones",["home","market","split","calendar","detail"],"Home with upcoming events and cash funds, marketplace by occasion, splitting a gift, the shared calendar, and a friend's wish-list item.")],
+  extra=[],
+  decisions=[("Occasions drive everything","The home screen starts with friends' upcoming events, so the app tells you what's coming instead of waiting for you to remember."),("Three ways to split","Pay as you go, split equally or custom shares, with each person's amount visible on a slider."),("Works without the app","Friends can open a shared link and add to a gift or cash fund without signing up first.")],
+  outcome="A complete app design with in-app, share and cash-fund flows, ready for development."),
+ dict(slug="salis", name="Salis", tag="Website · Education", color="#F08A64", concept=False,
+  summary="A warm, parent-friendly website for an Arabic school that teaches children through play.",
+  meta=[("Client","Salis, via Upwork"),("Industry","Education"),("Platform","Responsive website"),("My role","UI designer"),("Year","2022"),("Delivered","Website UI in English and Arabic")],
+  challenge="Salis teaches Arabic to children with a playful method. The site had to reassure parents, explain how the classes work, and make the first step, a free placement test, obvious and easy.",
+  approach="I designed five pages around a parent's questions: Why Salis, Our Story, How to get started, and Contact. A soft coral and teal palette, real classroom photos and rounded shapes keep it friendly, while each page ends with a clear next step.",
+  steps=["Page structure around parents' questions","Visual direction and component styles","Home, Why Salis, Our Story","Get Started journey and Contact","Arabic version of the pages"],
+  gallery=[("web",["home"],"Homepage: the promise, why parents choose Salis, the method, and testimonials."),("web2",["why","start"],"Why Salis and the four-step Get Started page that leads to a free placement test.")],
+  extra=[],
+  decisions=[("Lead with the free test","'Book a placement test' is the first step on the Get Started page, so trying Salis costs a parent nothing."),("Show the classroom","Real photos of children learning do more for trust than illustrations or stock images."),("Answer before they ask","Fees, schedule and what happens after registering are on the page, not hidden behind a contact form.")],
+  outcome="A five-page website in English with an Arabic version, designed for parents to understand the school and sign up."),
+ dict(slug="metro-defits", name="Metro Defits", tag="Website redesign · Concept", color="#1B1F3C", concept=True,
+  summary="A homepage redesign for a Melbourne strip-out contractor, built around getting a quote and showing proof of work.",
+  meta=[("Type","Redesign concept"),("Industry","Construction services, Australia"),("Platform","Responsive website"),("My role","UX/UI design and HTML build"),("Delivered","Homepage design, desktop and mobile, built in HTML/CSS")],
+  challenge="Builders and property managers who need a strip-out want three things fast: can you do my job, where have you done it, and how do I get a quote. The brief also came from an SEO specialist, so the page had to hit target keywords without reading like a keyword list.",
+  approach="I put a short quote form in the first screen, beside a clear promise, then ordered the page by the questions a buyer asks: reviews, services, the work in action, projects across Melbourne, equipment, why choose us and certifications. I built it as a working HTML page with desktop and mobile layouts and several brand-colour variants.",
+  steps=["Read the SEO brief and map keywords to sections","Section order by buyer questions","Desktop and mobile design","HTML/CSS build with a working form layout","Colour variants checked for contrast"],
+  gallery=[("web",["home"],"The full homepage on desktop."),("phones",["mob0","mob1","mob2"],"The same page on mobile.")],
+  extra=[],
+  decisions=[("Quote in the first screen","The form sits beside the headline, so a ready buyer never has to scroll to ask for a price."),("Proof before pitch","Reviews and real project types come straight after the hero, before the long list of services."),("SEO that still reads well","The title, H1 and section headings carry the keywords, and the body copy is written for people.")],
+  outcome="A redesign concept delivered as a working HTML homepage, with desktop and mobile layouts and PDF exports.", note="Concept work. Photos are licensed stand-ins, and reviews and figures are placeholders."),
+ dict(slug="qeema-voice", name="Qeema Voice", tag="Website redesign · Concept · Arabic", color="#F2A21B", concept=True,
+  summary="A redesign proposal for an Arabic voice-over marketplace, making it faster to hear, compare and book the right voice.",
+  meta=[("Type","Redesign concept"),("Industry","Voice-over & audio"),("Platform","Responsive website, Arabic RTL"),("My role","UX/UI design and HTML build"),("Delivered","Homepage design, built in HTML/CSS")],
+  challenge="People come to a voice-over marketplace to hear voices, not to read about them. The goal was a homepage where a visitor can pick a dialect, play a sample and start booking in seconds, while also introducing a new text-to-speech studio.",
+  approach="I designed an Arabic-first page with a live voice player in the hero: tabs for human voices and the TTS studio, dialect chips (Saudi, Egyptian, Emirati, Levantine, Modern Standard), and a sample you can play straight away. Trust signals, services, pricing and FAQs follow in the order a buyer needs them.",
+  steps=["Review the current site and the client's change list","Arabic-first information architecture","Hero player and dialect filters","Full homepage design, desktop and mobile","HTML/CSS build"],
+  gallery=[("web",["home"],"The full homepage on desktop."),("phones",["mob0","mob1","mob2"],"The mobile layout, right-to-left.")],
+  extra=[],
+  decisions=[("Hear it in the hero","A playable sample and dialect filters in the first screen turn browsing into listening."),("Two products, one entry","Human voices and the TTS studio sit side by side as tabs, so neither hides the other."),("Built for Arabic","Typography, layout and number formatting were designed right-to-left from the start.")],
+  outcome="A redesign proposal delivered as a working HTML homepage.", note="Concept work, not the live site."),
+]
+
+AUDIT = dict(slug="ux-audit", name="Children's clinic UX audit", tag="UX audit · Healthcare · UAE", color="#1B1F27", concept=False,
+  summary="An evidence-backed audit of a children's therapy clinic website in Dubai, with a ranked fix list and a redesign brief.",
+  meta=[("Client","Children's therapy clinic, Dubai (name withheld)"),("Industry","Healthcare"),("Platform","Website, desktop and mobile"),("My role","UX auditor"),("Year","2026"),("Delivered","Audit report, presentation, redesign brief")])
+
+def nav(depth):
+    r = "../" * depth
+    return f'''<header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a href="{r}index.html" class="brand" aria-label="Ahmed El Ghul, home">
+        <span class="brand__mark"><img src="{r}assets/icon-light.svg" width="40" height="41" alt=""><span class="tooltip" role="tooltip">UX/UI Product Designer</span></span>
+        <span class="brand__name">Ahmed El Ghul</span>
+      </a>
+      <nav aria-label="Main"><ul class="nav__links">
+        <li><a href="{r}index.html#about">About</a></li><li><a href="{r}index.html#work">Work</a></li>
+        <li><a href="{r}index.html#services">Services</a></li><li><a href="{r}index.html#testimonials">Reviews</a></li>
+      </ul></nav>
+      <a href="#contact" class="btn btn--dark btn--sm">Let's talk</a>
+    </div>
+  </header>'''
+
+def head(title, desc, depth=1):
+    r = "../" * depth
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(title)} · Ahmed El Ghul</title>
+  <meta name="description" content="{e(desc)}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{r}assets/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{r}styles.css">
+</head>
+<body class="cs-page">
+  <a class="skip" href="#main">Skip to content</a>
+  {nav(depth)}'''
+
+CONTACT = '''<section class="contact" id="contact">
+      <div class="wrap contact__inner">
+        <div>
+          <p class="label label--light">Contact</p>
+          <h2>Like what you see?<br>Let's build yours.</h2>
+          <p class="contact__lead">Tell me what you're building. I usually reply within a day.</p>
+          <a class="btn btn--orange btn--lg" href="mailto:ahmedelghuluxui@gmail.com?subject=Project%20inquiry">Email me</a>
+        </div>
+        <ul class="contact__list">
+          <li><span class="label label--light">Email</span><a href="mailto:ahmedelghuluxui@gmail.com">ahmedelghuluxui@gmail.com</a><button class="copy" data-copy="ahmedelghuluxui@gmail.com" type="button">Copy</button></li>
+          <li><span class="label label--light">WhatsApp</span><a href="https://wa.me/970597741745" rel="noopener">+970 59 774 1745</a></li>
+          <li><span class="label label--light">LinkedIn</span><a href="https://www.linkedin.com/in/ahmed-elghuluxuidesigner" rel="noopener">/in/ahmed-elghuluxuidesigner</a></li>
+        </ul>
+      </div>
+    </section>'''
+
+FOOT = '''<footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© <span id="year">2026</span> Ahmed El Ghul <span class="ar" lang="ar" dir="rtl">أحمد الغول</span></p>
+      <p>Every click, considered.</p>
+    </div>
+  </footer>
+  <script src="../main.js"></script>
+</body>
+</html>
+'''
+
+def img(slug, n, alt, cls=""):
+    return f'<img src="../assets/work/{slug}/{n}.webp" alt="{e(alt)}" loading="lazy" class="{cls}">'
+
+def gallery_block(p, kind, names, caption):
+    s = p["slug"]
+    if kind == "phones":
+        items = "".join(f'<li class="phone">{img(s,n,p["name"]+" screen")}</li>' for n in names)
+        body = f'<ul class="phones phones--{len(names)}">{items}</ul>'
+    elif kind == "web":
+        body = f'<div class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>Scroll to see the full page</span></span><div class="browser__view" tabindex="0" role="region" aria-label="{e(p["name"])} full page, scrollable">{img(s,names[0],p["name"]+" page design")}</div></div>'
+    elif kind == "web2":
+        body = '<div class="browser-pair">' + "".join(f'<div class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="browser__view browser__view--short" tabindex="0" role="region" aria-label="{e(p["name"])} page, scrollable">{img(s,n,p["name"]+" page design")}</div></div>' for n in names) + '</div>'
+    elif kind == "wide":
+        body = f'<div class="plate">{img(s,names[0],caption)}</div>'
+    elif kind == "tall":
+        body = f'<div class="plate plate--tall">{img(s,names[0],caption)}</div>'
+    return f'<figure class="cs-fig">{body}<figcaption>{e(caption)}</figcaption></figure>'
+
+def meta_html(meta):
+    return "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in meta)
+
+def page(p, nxt):
+    s = p["slug"]
+    gal = "".join(gallery_block(p, k, n, c) for k, n, c in p["gallery"])
+    gal += "".join(gallery_block(p, k, [n], c) for k, n, c in p["extra"])
+    steps = "".join(f"<li>{e(x)}</li>" for x in p["steps"])
+    dec = "".join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in p["decisions"])
+    badge = '<span class="badge badge--dark">Concept</span>' if p["concept"] else ""
+    note = f'<p class="cs-note">{e(p["note"])}</p>' if p.get("note") else ""
+    return head(p["name"], p["summary"]) + f'''
+  <main id="main" style="--c:{p["color"]}">
+    <section class="cs-hero wrap">
+      <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <p class="label">{e(p["tag"])}</p>
+      <h1>{e(p["name"])} {badge}</h1>
+      <p class="cs-hero__lead">{e(p["summary"])}</p>
+      <dl class="cs-meta">{meta_html(p["meta"])}</dl>
+    </section>
+    <div class="cs-cover wrap"><img src="../assets/work/{s}/cover.webp" alt="{e(p["name"])} key screens" width="1600" height="1200"></div>
+
+    <section class="cs-section wrap cs-two">
+      <div><p class="label">The challenge</p><p class="cs-big">{e(p["challenge"])}</p></div>
+      <div><p class="label">My approach</p><p>{e(p["approach"])}</p><ol class="cs-steps">{steps}</ol></div>
+    </section>
+
+    <section class="cs-section cs-gallery" aria-label="Screens">
+      <div class="wrap">{gal}</div>
+    </section>
+
+    <section class="cs-section wrap">
+      <p class="label">Key decisions</p>
+      <ul class="cs-decisions">{dec}</ul>
+    </section>
+
+    <section class="cs-section wrap cs-outcome">
+      <p class="label">What I delivered</p>
+      <p class="cs-big">{e(p["outcome"])}</p>
+      {note}
+    </section>
+
+    <nav class="cs-next wrap" aria-label="Next project">
+      <a href="{nxt["slug"]}.html" class="cs-next__link" style="--c:{nxt["color"]}">
+        <span class="label">Next project</span>
+        <span class="cs-next__name">{e(nxt["name"])} <span aria-hidden="true">→</span></span>
+        <span class="cs-next__tag">{e(nxt["tag"])}</span>
+      </a>
+    </nav>
+    {CONTACT}
+  </main>
+  {FOOT}'''
+
+def audit_page(nxt):
+    p = AUDIT
+    findings = [("Critical","No way to book online; the only path was a phone call in office hours."),("Critical","Placeholder 'Lorem ipsum' posts live and indexed by Google on a healthcare site."),("Critical","On mobile, the hero text overlapped its button and the first tap-to-call link sat 8,705 px down the page."),("Major","No named clinicians, credentials or licence numbers anywhere."),("Major","Six core services hidden in a carousel, with no description of who each one helps."),("Accessibility","32 of 103 text elements failed WCAG colour contrast; brand yellow measured 1.50:1 on white.")]
+    f = "".join(f'<li><span class="sev sev--{k.lower()}">{e(k)}</span><p>{e(t)}</p></li>' for k, t in findings)
+    stats = [("18","issues found"),("4","critical"),("3","WCAG 2.2 failures"),("35","pages swept")]
+    st = "".join(f'<div class="audit-stat"><span>{a}</span><p>{e(b)}</p></div>' for a, b in stats)
+    brief = [("Booking","A 'Book a consultation' flow on every page, with click-to-call, WhatsApp, hours and response time."),("Trust","A team page with names, qualifications and licence numbers, and verified reviews."),("Mobile","A mobile-first layout with a sticky Call, WhatsApp and Book bar, 16 px text and 44 px targets."),("Accessibility","Colour rules for the brand palette, labelled forms, one H1 per page and alt text.")]
+    b = "".join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in brief)
+    method = ["Every finding backed by a screenshot from the live site or a measured value","Desktop 1536 px and mobile 390 px, at true width","WCAG 2.2 AA, Nielsen's 10 heuristics, healthcare trust and conversion practice","Contrast, tap targets, labels, headings and load times measured with scripts, not estimated","A link sweep of all 35 internal pages"]
+    m = "".join(f"<li>{e(x)}</li>" for x in method)
+    return head(p["name"], p["summary"]) + f'''
+  <main id="main" style="--c:{p["color"]}">
+    <section class="cs-hero wrap">
+      <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <p class="label">{e(p["tag"])}</p>
+      <h1>{e(p["name"])}</h1>
+      <p class="cs-hero__lead">{e(p["summary"])}</p>
+      <dl class="cs-meta">{meta_html(p["meta"])}</dl>
+    </section>
+    <div class="wrap"><div class="audit-cover">{st}</div></div>
+
+    <section class="cs-section wrap cs-two">
+      <div><p class="label">The challenge</p><p class="cs-big">The clinic's site has one job: help a worried parent find the right service and book a first appointment. It wasn't doing that, and the team wanted to know why, and whether to patch it or start again.</p></div>
+      <div><p class="label">How I audited it</p><ol class="cs-steps">{m}</ol></div>
+    </section>
+
+    <section class="cs-section wrap">
+      <p class="label">What I found</p>
+      <h2 class="cs-h2">Six of the eighteen findings</h2>
+      <ul class="findings">{f}</ul>
+    </section>
+
+    <section class="cs-section wrap">
+      <p class="label">Recommendation</p>
+      <p class="cs-big">Fix the urgent trust issues this week, then redesign and rebuild on a lighter, secure foundation. The problems were structural, so patching each one would cost close to a rebuild and still leave the risk.</p>
+      <ul class="cs-decisions">{b}</ul>
+    </section>
+
+    <section class="cs-section wrap cs-outcome">
+      <p class="label">What I delivered</p>
+      <p class="cs-big">A written audit, a presentation for the clinic's owners, a ranked list of quick fixes, a redesign brief and a phased plan with the metrics to track.</p>
+      <p class="cs-note">Client name withheld. Shared with details that identify the clinic removed.</p>
+    </section>
+
+    <nav class="cs-next wrap" aria-label="Next project">
+      <a href="{nxt["slug"]}.html" class="cs-next__link" style="--c:{nxt["color"]}">
+        <span class="label">Next project</span>
+        <span class="cs-next__name">{e(nxt["name"])} <span aria-hidden="true">→</span></span>
+        <span class="cs-next__tag">{e(nxt["tag"])}</span>
+      </a>
+    </nav>
+    {CONTACT}
+  </main>
+  {FOOT}'''
+
+ALL = P[:5] + [AUDIT] + P[5:]
+for i, p in enumerate(ALL):
+    nxt = ALL[(i + 1) % len(ALL)]
+    out = audit_page(nxt) if p is AUDIT else page(p, nxt)
+    with open(os.path.join(ROOT, "work", p["slug"] + ".html"), "w") as fh:
+        fh.write(out)
+print("wrote", len(ALL), "pages")
