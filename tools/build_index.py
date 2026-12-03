@@ -20,6 +20,8 @@ WORK = [
     ("qeema-voice", "Qeema Voice", "Arabic voice-over marketplace", "web", ["Website", "Arabic RTL"], True),
 ]
 
+FEATURED = {"delivery", "dukkanah", "kinas", "pulse-design-system"}
+
 # Shots: smaller pieces that are not full case studies (slug, title, line, tags)
 SHOTS = [
     ("aqar-dashboard", "Aqar bot · Dashboard", "Admin dashboard for an Arabic real-estate bot", ["Web", "Arabic RTL"]),
@@ -79,7 +81,7 @@ ICONS = {
 def icon(name, size=24):
     return f'<svg class="ico" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
 
-def work_cards():
+def work_cards(full=False):
     out = []
     for i, (slug, name, sub, cat, tags, concept) in enumerate(WORK):
         badge = ' <span class="badge">Concept</span>' if concept else ""
@@ -88,7 +90,9 @@ def work_cards():
         else:
             cover = f'<div class="cover cover--img"><img src="assets/work/{slug}/cover.webp" alt="" loading="lazy" width="1600" height="1200"></div>'
         t = "".join(f"<li>{e(x)}</li>" for x in tags)
-        out.append(f'''<li class="card" data-cat="{cat}">
+        feat = slug in FEATURED
+        hid = "" if (full or feat) else " is-hidden"
+        out.append(f'''<li class="card{hid}" data-cat="{cat}"{' data-featured="1"' if feat else ''}>
           <a href="work/{slug}.html" class="card__link">
             {cover}
             <div class="card__meta"><h3>{e(name)}{badge}</h3><p>{e(sub)}</p></div>
@@ -97,11 +101,13 @@ def work_cards():
         </li>''')
     return "\n        ".join(out)
 
-def shot_cards():
+def shot_cards(full=False):
     out = []
     for slug, title, line, tags in SHOTS:
         t = "".join(f"<li>{e(x)}</li>" for x in tags)
-        out.append(f'''<li class="card card--shot is-hidden" data-cat="shots">
+        feat = slug in FEATURED
+        hid = "" if (full or feat) else " is-hidden"
+        out.append(f'''<li class="card card--shot{hid}" data-cat="shots"{' data-featured="1"' if feat else ''}>
           <button type="button" class="card__link shot" data-full="assets/shots/{slug}.webp" data-title="{e(title)}">
             <div class="cover cover--img"><img src="assets/shots/{slug}.webp" alt="" loading="lazy" width="1600" height="1200"></div>
             <div class="card__meta"><h3>{e(title)}</h3><p>{e(line)}</p></div>
@@ -256,6 +262,7 @@ PAGE = f'''<!DOCTYPE html>
         {work_cards()}
         {shot_cards()}
       </ul>
+      <div class="work__more"><a href="work.html" class="btn btn--dark btn--lg">Show all work {icon("arrow", 20)}</a></div>
     </section>
 
     <section class="section wrap" id="about">
@@ -397,3 +404,20 @@ PAGE = f'''<!DOCTYPE html>
 with open(os.path.join(ROOT, "index.html"), "w") as fh:
     fh.write(PAGE)
 print("wrote index.html")
+
+# ---- work.html: every project and shot, with the same filters ----
+import re as _re
+head = PAGE[:PAGE.index('<main id="main">')]
+tail = PAGE[PAGE.index('    <section class="contact" id="contact">'):]
+ws = PAGE[PAGE.index('    <section class="section wrap" id="work">'):PAGE.index('    <section class="section wrap" id="about">')]
+ws = ws.replace(work_cards(), work_cards(True)).replace(shot_cards(), shot_cards(True))
+ws = _re.sub(r'\s*<div class="work__more">.*?</div>', '', ws, flags=_re.S)
+ws = ws.replace('<p class="label">Selected work</p>', f'<p class="label"><a href="index.html" class="back">{icon("arrow", 16)} Home</a></p>')
+ws = ws.replace('<h2>Selected projects</h2>', f'<h1 class="work-title">All work</h1><p class="work-sub">{len(WORK)} case studies and {len(SHOTS)} shots.</p>')
+WP = head + '<main id="main">\n' + ws + tail
+WP = WP.replace('<body>', '<body data-page="work">', 1)
+WP = WP.replace('<title>Ahmed El Ghul · UX/UI Product Designer</title>', '<title>All work · Ahmed El Ghul</title>')
+WP = _re.sub(r'href="#(?!contact|top|main)([a-z]+)"', r'href="index.html#\1"', WP)
+with open(os.path.join(ROOT, "work.html"), "w") as fh:
+    fh.write(WP)
+print("wrote work.html")

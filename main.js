@@ -50,11 +50,12 @@
   }
 
   // Work filters
+  const fullWork = document.body.dataset.page === 'work';
   const filters = document.querySelectorAll('.filter');
   filters.forEach(btn => btn.addEventListener('click', () => {
     const f = btn.dataset.filter;
     filters.forEach(b => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
-    document.querySelectorAll('.work .card').forEach(c => c.classList.toggle('is-hidden', f === 'all' ? c.dataset.cat === 'shots' : c.dataset.cat !== f));
+    document.querySelectorAll('.work .card').forEach(c => c.classList.toggle('is-hidden', f === 'all' ? (!fullWork && !c.dataset.featured) : c.dataset.cat !== f));
   }));
 
   // Shots lightbox
