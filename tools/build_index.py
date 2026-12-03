@@ -10,6 +10,7 @@ BOOKING = "https://calendly.com/ahmedelghuluxui/new-meeting"
 
 # (slug, name, one-liner, category, tags, concept). Newest first.
 WORK = [
+    ("youmna", "Youmna", "A Right Hand for busy founders and leaders", "web", ["Website", "UX research"], False),
     ("ux-audit", "Children's clinic UX audit", "18 findings · WCAG 2.2 · Dubai", "audit", ["Audit", "Healthcare"], False),
     ("metro-defits", "Metro Defits", "Strip-out contractor, Melbourne", "web", ["Website", "HTML build"], True),
     ("qeema-voice", "Qeema Voice", "Arabic voice-over marketplace", "web", ["Website", "Arabic RTL"], True),
@@ -23,7 +24,7 @@ WORK = [
     ("salis", "Salis", "Website for an Arabic school for kids", "web", ["Website", "Education"], False),
 ]
 
-FEATURED = {"delivery", "dukkanah", "aqar-bot", "nojeeb"}
+FEATURED = {"youmna", "pulse-iot", "nojeeb", "twe-onboarding"}
 
 # Shots: smaller pieces that are not full case studies (slug, title, line, tags)
 SHOTS = [

@@ -5,6 +5,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
 
 P = [
+ dict(slug="youmna", name="Youmna", tag="Website · Research to UI · Arabic & English", color="#1C2B1E", concept=False,
+  summary="A website for Youmna, a service that pairs busy founders, investors and leaders with a dedicated Right Hand, backed by AI, built from user research up.",
+  meta=[("Client","Youmna"),("Industry","Executive support, AI-assisted"),("Platform","Responsive website, desktop to mobile"),("My role","UX researcher and UI designer"),("Year","2026"),("Delivered","Research, personas, journeys, competitor review, design system, UI, prototype")],
+  challenge="Youmna offers something people find hard to picture: a dedicated person who takes work off a leader's plate, with AI that flags what needs attention. Visitors arrive unsure what they could hand over, whether they can trust someone with their inbox and calendar, and how it would work day to day. The site had to answer all three before asking anyone to sign up.",
+  approach="I started with research: interviews turned into personas for founders, investors and leaders, a journey for each, and a review of more than ten competitors, from AI assistants to talent marketplaces. Each finding was mapped to a website decision. Then I wireframed, built a design system, and designed the site with a page for each audience and a short guided form that helps people find their Right Hand, on desktop, iPad and mobile.",
+  steps=["Interviews, personas and user journeys","Competitor review turned into website decisions","Wireframes and a design system","Homepage, how it works and audience pages","Guided 'Find your Right Hand' form, responsive layouts"],
+  gallery=[("web",["home"],"The homepage: the promise, a day with your Right Hand, a page per audience, how it works, and trust."),("web2",["f1","f3"],"The 'Find your Right Hand' form asks one question per step, starting with experience and moving to priorities."),("wide",["f6"],"The thank-you step tells people exactly what happens next."),("phones",["m-home","m-menu","m-form"],"The same site on mobile: home, menu and the form.")],
+  extra=[("wide","comp","From benchmarks to website decisions: what each competitor does well, and what the site should take from it."),("tall","persona","One of the research personas: a founder whose support needs change around launches."),("tall","journey","Her journey with Youmna, from first visit to deciding if it's working.")],
+  decisions=[("Research before pixels","Every section on the homepage traces back to a persona need or a competitor gap, so nothing is there just to fill space."),("One question per step","The form asks one thing at a time and explains why, so a busy leader can finish it in about a minute."),("Trust, said plainly","Boundaries, privacy and access get their own section, because handing over an inbox is the biggest worry people raised.")],
+  outcome="Research, a design system and a full website design for desktop, iPad and mobile, with the Arabic version in progress."),
  dict(slug="delivery", name="Delivery App", tag="Mobile app · UAE", color="#8E4FB5", concept=False,
   summary="An Arabic-first delivery app for Dubai that lets people send anything across the city, or have a courier shop for them.",
   meta=[("Client","Startup in the UAE, via Upwork"),("Industry","Delivery & logistics"),("Platform","iOS & Android"),("My role","UX/UI designer, end to end"),("Year","2022"),("Delivered","Wireframes, UI, driver app, illustrations, social posts")],
@@ -331,7 +341,7 @@ def audit_page(nxt):
   </main>
   {FOOT}'''
 
-ORDER = ['ux-audit', 'metro-defits', 'qeema-voice', 'nojeeb', 'pulse-iot', 'aqar-bot', 'dukkanah', 'kinas', 'gifting', 'delivery', 'salis']  # newest first
+ORDER = ['youmna', 'ux-audit', 'metro-defits', 'qeema-voice', 'nojeeb', 'pulse-iot', 'aqar-bot', 'dukkanah', 'kinas', 'gifting', 'delivery', 'salis']  # newest first
 _by = {p["slug"]: p for p in P + [AUDIT]}
 ALL = [_by[k] for k in ORDER]
 for i, p in enumerate(ALL):
