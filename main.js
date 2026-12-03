@@ -110,3 +110,11 @@
     });
   }
 }
+
+// Back to top: #top is the sticky header, so jumping to it doesn't scroll. Scroll the page instead.
+document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener('click', ev => {
+  ev.preventDefault();
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  history.replaceState(null, '', location.pathname + location.search);
+}));
