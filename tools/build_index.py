@@ -129,7 +129,7 @@ def services():
     return "".join(f'''<li class="svc"><span class="svc__ico">{icon(ic, 26)}</span><h3>{e(t)}</h3><ul class="svc__tags">{"".join(f"<li>{e(x)}</li>" for x in tags)}</ul></li>''' for ic, t, tags in SERVICES)
 
 def process():
-    return "".join(f'''<li class="step{' step--test' if t=='Test' else ''}"><span class="step__ico">{icon(ic, 24)}</span><span class="step__num">0{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>''' for i, (ic, t, d) in enumerate(PROCESS))
+    return "".join(f'''<li class="step{' step--test' if t=='Test' else ''}" style="--i:{i}"><span class="step__ico">{icon(ic, 24)}</span><span class="step__num">0{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>''' for i, (ic, t, d) in enumerate(PROCESS))
 
 # (quote, project, rating, date, platform, who)
 REVIEWS = [
@@ -220,7 +220,7 @@ PAGE = f'''<!DOCTYPE html>
           <li><a href="#work">Work</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#services">Services</a></li>
-          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
         </ul>
       </nav>
       <a href="#contact" class="btn btn--dark btn--sm">Let's talk</a>
@@ -265,7 +265,6 @@ PAGE = f'''<!DOCTYPE html>
       <ul class="impact__grid">
         <li class="metric"><span class="metric__num" data-count="6" data-suffix="+">6+</span><span class="metric__txt"><b>Years</b> designing apps, websites and dashboards</span></li>
         <li class="metric"><span class="metric__num" data-count="13">13</span><span class="metric__txt"><b>Brands</b> I've designed for, from startups to scale-ups</span></li>
-        <li class="metric"><span class="metric__num" data-count="4">4</span><span class="metric__txt"><b>Markets</b>: Saudi Arabia, the UAE, the US and Europe</span></li>
         <li class="metric metric--lang"><span class="metric__num">AR<i>/</i>EN</span><span class="metric__txt"><b>Bilingual</b> interfaces, right-to-left and left-to-right</span></li>
       </ul>
     </section>
@@ -348,10 +347,9 @@ PAGE = f'''<!DOCTYPE html>
       <div class="wrap">
         <div class="section__head section__head--row">
           <div>
-            <p class="label">Client reviews</p>
+            <p class="label">Testimonials</p>
             <h2>In my clients' words</h2>
           </div>
-          <div class="rev-summary"><span class="platform-tag platform-tag--upwork">Upwork</span><span class="platform-tag platform-tag--fiverr">Fiverr</span><p>Real reviews from Upwork and Fiverr clients, copied word for word.</p></div>
         </div>
         {reviews()}
       </div>
@@ -402,12 +400,12 @@ PAGE = f'''<!DOCTYPE html>
         </div>
         <nav class="footer__cols" aria-label="Footer">
           <div><p class="label">Site</p><ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul></div>
-          <div><p class="label">Connect</p><ul><li><a href="https://www.linkedin.com/in/ahmed-elghuluxuidesigner" rel="noopener">LinkedIn</a></li><li><a href="{WHATSAPP}" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">Email</a></li></ul></div>
+          <div><p class="label">Connect</p><ul><li><a href="https://www.linkedin.com/in/ahmed-elghuluxuidesigner" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/ahmedghul" rel="noopener">Behance</a></li><li><a href="https://dribbble.com/ahmedelghuluxui" rel="noopener">Dribbble</a></li><li><a href="{WHATSAPP}" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">Email</a></li></ul></div>
           <div><p class="label">Hire me on</p><ul><li><a href="https://www.upwork.com/freelancers/~01b77cf8005a976f45" rel="noopener">Upwork</a></li><li><a href="https://www.fiverr.com/s/Emdkvmq" rel="noopener">Fiverr</a></li></ul></div>
         </nav>
       </div>
       <div class="footer__bottom">
-        <p>© <span id="year">2026</span> Ahmed El Ghul <span class="ar" lang="ar" dir="rtl">أحمد الغول</span></p>
+        <p>© <span id="year">2026</span> Ahmed El Ghul</p>
         <p class="footer__time">Gaza <span id="gaza-time">--:--</span></p>
         <a href="#top" class="totop">{icon("up", 18)} Back to top</a>
       </div>

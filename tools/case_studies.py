@@ -131,7 +131,7 @@ def nav(depth):
       </a>
       <nav aria-label="Main"><ul class="nav__links">
         <li><a href="{r}index.html#about">About</a></li><li><a href="{r}index.html#work">Work</a></li>
-        <li><a href="{r}index.html#services">Services</a></li><li><a href="{r}index.html#testimonials">Reviews</a></li>
+        <li><a href="{r}index.html#services">Services</a></li><li><a href="{r}index.html#testimonials">Testimonials</a></li>
       </ul></nav>
       <a href="#contact" class="btn btn--dark btn--sm">Let's talk</a>
     </div>
@@ -199,12 +199,12 @@ FOOT = '''  <footer class="footer">
         </div>
         <nav class="footer__cols" aria-label="Footer">
           <div><p class="label">Site</p><ul><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#about">About</a></li><li><a href="../index.html#services">Services</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div>
-          <div><p class="label">Connect</p><ul><li><a href="https://www.linkedin.com/in/ahmed-elghuluxuidesigner" rel="noopener">LinkedIn</a></li><li><a href="https://wa.me/970597741745?text=Hi%20Ahmed%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project." rel="noopener">WhatsApp</a></li><li><a href="mailto:ahmedelghuluxui@gmail.com">Email</a></li></ul></div>
+          <div><p class="label">Connect</p><ul><li><a href="https://www.linkedin.com/in/ahmed-elghuluxuidesigner" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/ahmedghul" rel="noopener">Behance</a></li><li><a href="https://dribbble.com/ahmedelghuluxui" rel="noopener">Dribbble</a></li><li><a href="https://wa.me/970597741745?text=Hi%20Ahmed%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project." rel="noopener">WhatsApp</a></li><li><a href="mailto:ahmedelghuluxui@gmail.com">Email</a></li></ul></div>
           <div><p class="label">Hire me on</p><ul><li><a href="https://www.upwork.com/freelancers/~01b77cf8005a976f45" rel="noopener">Upwork</a></li><li><a href="https://www.fiverr.com/s/Emdkvmq" rel="noopener">Fiverr</a></li></ul></div>
         </nav>
       </div>
       <div class="footer__bottom">
-        <p>© <span id="year">2026</span> Ahmed El Ghul <span class="ar" lang="ar" dir="rtl">أحمد الغول</span></p>
+        <p>© <span id="year">2026</span> Ahmed El Ghul</p>
         <p class="footer__time">Gaza <span id="gaza-time">--:--</span></p>
         <a href="#top" class="totop"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg> Back to top</a>
       </div>

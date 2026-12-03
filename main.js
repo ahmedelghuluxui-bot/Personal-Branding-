@@ -70,6 +70,11 @@
     lb.addEventListener('click', (ev) => { if (ev.target === lb) lb.close(); });
   }
 
+  // Process line: tell the travelling spark how far to go
+  const procEl = document.querySelector('.process');
+  const setPw = () => procEl && procEl.style.setProperty('--pw', procEl.offsetWidth + 'px');
+  setPw(); window.addEventListener('resize', setPw);
+
   // Reviews: rotating spotlight. Auto-advances, pauses on hover/focus or when the tab is hidden.
   const rvRoot = document.getElementById('reviews');
   if (rvRoot && rvRoot.classList.contains('rv')) {
