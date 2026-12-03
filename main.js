@@ -28,7 +28,7 @@
 
   // Reveal on scroll + count up + process line
   if (!reduce && 'IntersectionObserver' in window) {
-    const targets = document.querySelectorAll('.section__head, .card, .svc, .step, .ab, .stat-card, .metric, .review, .contact__inner, .cs-section, .cs-fig');
+    const targets = document.querySelectorAll('.section__head, .card, .svc, .step, .ab, .stat-card, .metric, .rv-spot, .rv-side, .contact__inner, .cs-section, .cs-fig');
     targets.forEach(t => t.classList.add('reveal'));
     const io = new IntersectionObserver((entries) => {
       entries.forEach(en => {
@@ -70,13 +70,42 @@
     lb.addEventListener('click', (ev) => { if (ev.target === lb) lb.close(); });
   }
 
-  // Reviews carousel
-  const rv = document.getElementById('reviews');
-  document.querySelectorAll('.reviews__nav .round-btn').forEach(b => b.addEventListener('click', () => {
-    if (!rv) return; const card = rv.querySelector('.review');
-    rv.scrollBy({ left: (+b.dataset.dir) * ((card ? card.offsetWidth : 400) + 20), behavior: reduce ? 'auto' : 'smooth' });
-  }));
-  rv?.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); rv.scrollBy({ left: (ev.key === 'ArrowRight' ? 1 : -1) * 420, behavior: 'smooth' }); } });
+  // Reviews: rotating spotlight. Auto-advances, pauses on hover/focus or when the tab is hidden.
+  const rvRoot = document.getElementById('reviews');
+  if (rvRoot && rvRoot.classList.contains('rv')) {
+    const items = [...rvRoot.querySelectorAll('.rv-item')];
+    const body = rvRoot.querySelector('.rv-body'), q = rvRoot.querySelector('.rv-q'), who = rvRoot.querySelector('.rv-who');
+    const tag = rvRoot.querySelector('.rv-spot__top .platform-tag'), count = rvRoot.querySelector('.rv-count b');
+    const bar = rvRoot.querySelector('.rv-bar i'), list = rvRoot.querySelector('.rv-list');
+    const esc = (t) => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const starStr = (r) => { const f = Math.floor(+r + .25); return '★'.repeat(f) + '<span class="stars__off">' + '★'.repeat(5 - f) + '</span>'; };
+    let cur = 0;
+    const run = () => { if (reduce) return; bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); };
+    const show = (i, user) => {
+      i = (i + items.length) % items.length; if (i === cur && !user) return;
+      const d = items[i].dataset; cur = i;
+      items.forEach((it, k) => { it.classList.toggle('is-on', k === i); k === i ? it.setAttribute('aria-current', 'true') : it.removeAttribute('aria-current'); });
+      if (list && getComputedStyle(list).display !== 'none') list.scrollTo({ top: items[i].parentElement.offsetTop - list.offsetTop - 2, behavior: reduce ? 'auto' : 'smooth' });
+      const swap = () => {
+        q.innerHTML = '&ldquo;' + esc(d.q) + '&rdquo;'; q.classList.toggle('rv-q--long', d.q.length > 230);
+        who.innerHTML = `<span><b>${esc(d.name)}</b><span>${esc(d.meta)}</span></span><span class="rv-stars" aria-label="${d.r} out of 5"><span class="stars" aria-hidden="true">${starStr(d.r)}</span> ${d.r}</span>`;
+        tag.className = 'platform-tag platform-tag--' + d.plat; tag.textContent = d.plat[0].toUpperCase() + d.plat.slice(1);
+        count.textContent = String(i + 1).padStart(2, '0');
+        body.classList.remove('is-out');
+      };
+      if (reduce) swap(); else { body.classList.add('is-out'); setTimeout(swap, 320); }
+      run();
+    };
+    bar.addEventListener('animationend', () => show(cur + 1));
+    items.forEach((it, k) => it.addEventListener('click', () => show(k, true)));
+    rvRoot.querySelectorAll('.rv-btn').forEach(b => b.addEventListener('click', () => show(cur + (+b.dataset.dir), true)));
+    const pause = (on) => rvRoot.classList.toggle('is-paused', on);
+    rvRoot.addEventListener('mouseenter', () => pause(true)); rvRoot.addEventListener('mouseleave', () => pause(rvRoot.contains(document.activeElement)));
+    rvRoot.addEventListener('focusin', () => pause(true)); rvRoot.addEventListener('focusout', () => setTimeout(() => pause(rvRoot.matches(':hover') || rvRoot.contains(document.activeElement)), 0));
+    document.addEventListener('visibilitychange', () => pause(document.hidden));
+    // start only when the section is on screen
+    new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { run(); ob.disconnect(); } }, { threshold: .3 }).observe(rvRoot);
+  }
 
   // Copy email
   document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {

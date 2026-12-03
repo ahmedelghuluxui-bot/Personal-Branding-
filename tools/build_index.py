@@ -156,11 +156,31 @@ def stars(r):
     return "★" * full + '<span class="stars__off">' + "★" * (5 - full) + "</span>"
 
 def reviews():
-    out = []
-    for q, proj, r, d, plat, who in REVIEWS:
-        name = f"<strong>{e(who)}</strong>" if who else "<strong>Verified client</strong>"
-        out.append(f'''<li class="review"><div class="review__top"><span class="platform-tag platform-tag--{plat}">{plat.title()}</span><span class="review__rating"><span class="stars" aria-hidden="true">{stars(r)}</span> {r}</span></div><blockquote>&ldquo;{e(q)}&rdquo;</blockquote><p class="review__who">{name}<span>{e(proj)} · {e(d)}</span></p></li>''')
-    return "".join(out)
+    """Spotlight review that rotates, plus a list of all reviews to pick from."""
+    avg = sum(float(r[2]) for r in REVIEWS) / len(REVIEWS)
+    n = len(REVIEWS)
+    items = []
+    for i, (q, proj, r, d, plat, who) in enumerate(REVIEWS):
+        name = who or "Verified client"
+        meta = f"{proj} · {d}"
+        on = ' is-on" aria-current="true' if i == 0 else ''
+        items.append(f'''<li><button type="button" class="rv-item{on}" data-i="{i}" data-q="{e(q)}" data-name="{e(name)}" data-meta="{e(meta)}" data-plat="{plat}" data-r="{r}"><span class="rv-item__q">&ldquo;{e(q)}&rdquo;</span><span class="rv-item__who">{e(name)} · {e(proj)}</span></button></li>''')
+    q, proj, r, d, plat, who = REVIEWS[0]
+    long = " rv-q--long" if len(q) > 230 else ""
+    return f'''<div class="rv" id="reviews">
+          <figure class="rv-spot" aria-live="polite">
+            <div class="rv-spot__top"><span class="platform-tag platform-tag--{plat}">{plat.title()}</span><span class="rv-count"><b>01</b> / {n:02d}</span></div>
+            <div class="rv-body">
+              <blockquote class="rv-q{long}">&ldquo;{e(q)}&rdquo;</blockquote>
+              <figcaption class="rv-who"><span><b>{e(who or "Verified client")}</b><span>{e(proj)} · {e(d)}</span></span><span class="rv-stars" aria-label="{r} out of 5"><span class="stars" aria-hidden="true">{stars(r)}</span> {r}</span></figcaption>
+            </div>
+            <div class="rv-ctrl"><button type="button" class="rv-btn" data-dir="-1" aria-label="Previous review">{icon("arrow", 18)}</button><button type="button" class="rv-btn" data-dir="1" aria-label="Next review">{icon("arrow", 18)}</button><span class="rv-bar" aria-hidden="true"><i></i></span></div>
+          </figure>
+          <div class="rv-side">
+            <div class="rv-score"><b>{avg:.1f}</b><span><span class="stars" aria-hidden="true">★★★★★</span><span>Average across {n} reviews on Upwork and Fiverr</span></span></div>
+            <ol class="rv-list" aria-label="All reviews">{"".join(items)}</ol>
+          </div>
+        </div>'''
 
 KEY = '''<svg class="key" viewBox="-10 -10 150 150" aria-hidden="true">
             <rect class="key__ring" x="4.5" y="4.5" width="91" height="91" rx="30" pathLength="1"/>
@@ -183,7 +203,7 @@ PAGE = f'''<!DOCTYPE html>
   <link rel="apple-touch-icon" href="assets/icon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -333,10 +353,7 @@ PAGE = f'''<!DOCTYPE html>
           </div>
           <div class="rev-summary"><span class="platform-tag platform-tag--upwork">Upwork</span><span class="platform-tag platform-tag--fiverr">Fiverr</span><p>Real reviews from Upwork and Fiverr clients, copied word for word.</p></div>
         </div>
-        <div class="reviews-wrap">
-          <ul class="reviews" id="reviews">{reviews()}</ul>
-          <div class="reviews__nav"><button type="button" class="round-btn" data-dir="-1" aria-label="Previous reviews">{icon("arrow", 20)}</button><button type="button" class="round-btn" data-dir="1" aria-label="Next reviews">{icon("arrow", 20)}</button></div>
-        </div>
+        {reviews()}
       </div>
     </section>
 
