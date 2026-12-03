@@ -412,6 +412,12 @@ a.way:hover .way__go { opacity: 1; }
   .way__txt b a { font-size: 14.5px; overflow-wrap: normal; word-break: normal; }
   .next { grid-template-columns: 1fr; gap: 10px; }
 }
+
+/* Hero headline v2 */
+.hero__title .hl { color: var(--blue); }
+.hero__title .hl i { font-style: normal; color: var(--orange); }
+.hero__title { font-size: clamp(52px, 7.4vw, 108px); line-height: .98; }
+.hero__lead { max-width: 34ch; }
 /* ---------- Case study pages ---------- */
 .cs-hero { padding: 56px 0 40px; }
 .back { display: inline-flex; gap: 8px; text-decoration: none; font-weight: 600; color: var(--muted); margin-bottom: 40px; }

@@ -11,10 +11,10 @@ BOOKING = "https://wa.me/970597741745?text=" + "Hi%20Ahmed%2C%20I%27d%20like%20t
 # (slug, name, one-liner, category, tags, concept)
 WORK = [
     ("delivery", "Delivery App", "Send anything across Dubai, in Arabic", "mobile", ["iOS & Android", "Arabic RTL"], False),
-    ("dukkanah", "Dukkanah", "Artisanal e-commerce store", "web", ["Responsive web", "Design system"], False),
-    ("kinas", "Kinas", "Tree-planting & volunteering app", "mobile", ["Mobile", "Arabic & English"], False),
-    ("gifting", "Gifting App", "Social gifting & split payments", "mobile", ["Mobile", "Payments"], False),
-    ("salis", "Salis", "Arabic school for kids", "web", ["Website", "Education"], False),
+    ("dukkanah", "Dukkanah", "An online home for handmade goods", "web", ["Responsive web", "Design system"], False),
+    ("kinas", "Kinas", "Plant trees and join volunteer events", "mobile", ["Mobile", "Arabic & English"], False),
+    ("gifting", "Gifting App", "Group gifts, split in a few taps", "mobile", ["Mobile", "Payments"], False),
+    ("salis", "Salis", "Website for an Arabic school for kids", "web", ["Website", "Education"], False),
     ("ux-audit", "Children's clinic UX audit", "18 findings · WCAG 2.2 · Dubai", "audit", ["Audit", "Healthcare"], False),
     ("metro-defits", "Metro Defits", "Strip-out contractor, Melbourne", "web", ["Website", "HTML build"], True),
     ("qeema-voice", "Qeema Voice", "Arabic voice-over marketplace", "web", ["Website", "Arabic RTL"], True),
@@ -174,9 +174,9 @@ PAGE = f'''<!DOCTYPE html>
 
     <section class="hero wrap">
       <div class="hero__copy">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Taking new projects for January</p>
-        <h1 class="hero__title">I design products<br>people <span class="type" data-words="understand,trust,enjoy,come back to">understand</span><span class="caret" aria-hidden="true"></span></h1>
-        <p class="hero__lead">UX/UI designer for apps, websites and dashboards. Designed, tested, ready to build.</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Now booking projects for January</p>
+        <h1 class="hero__title">Every click,<br><span class="hl">considered<i>.</i></span></h1>
+        <p class="hero__lead">I design apps, websites and dashboards that users get on the first try, and developers can build without guessing.</p>
         <div class="hero__ctas">
           <a href="#contact" class="btn btn--blue btn--lg">Start your project {icon("arrow", 20)}</a>
           <a href="{BOOKING}" class="btn btn--ghost btn--lg" rel="noopener">{icon("cal", 20)} Book a meeting</a>
@@ -194,7 +194,7 @@ PAGE = f'''<!DOCTYPE html>
     </section>
 
     <section class="clients" aria-label="Teams I've designed for">
-      <p class="clients__label">Trusted by teams in Saudi Arabia, the UAE, the US and Europe</p>
+      <p class="clients__label">Teams I've designed for across Saudi Arabia, the UAE, the US and Europe</p>
       <div class="marquee">
         <ul class="marquee__track">{client_items()}</ul>
         <ul class="marquee__track" aria-hidden="true">{client_items()}</ul>
@@ -204,7 +204,7 @@ PAGE = f'''<!DOCTYPE html>
     <section class="impact wrap" aria-label="In numbers">
       <div class="impact__head">
         <p class="label">Why teams hire me</p>
-        <p class="impact__statement">Six years turning messy flows into products people <em>actually use</em>, for startups and teams across four markets.</p>
+        <p class="impact__statement">Six years of untangling complex products, so <em>your users don't have to.</em></p>
       </div>
       <ul class="impact__grid">
         <li class="metric"><span class="metric__num" data-count="6" data-suffix="+">6+</span><span class="metric__txt"><b>Years</b> designing apps, websites and dashboards</span></li>
@@ -218,7 +218,7 @@ PAGE = f'''<!DOCTYPE html>
       <div class="section__head section__head--row">
         <div>
           <p class="label">Selected work</p>
-          <h2>Case studies</h2>
+          <h2>Selected projects</h2>
         </div>
         <div class="filters" role="group" aria-label="Filter projects">
           <button type="button" class="filter is-on" aria-pressed="true" data-filter="all">All</button>
@@ -239,18 +239,18 @@ PAGE = f'''<!DOCTYPE html>
       </div>
       <div class="about-grid">
         <div class="ab ab--intro">
-          <p class="ab__big">Hi, I'm Ahmed. I design products for teams around the world from Gaza, Palestine.</p>
+          <p class="ab__big">I'm Ahmed, a product designer in Gaza, Palestine, working with teams around the world.</p>
           <p class="ab__route">Gaza <span>{icon("arrow", 28)}</span> Remote</p>
         </div>
         <div class="ab ab--eng">
           <span class="ab__ico">{icon("grid", 28)}</span>
           <h3>Engineer first</h3>
-          <p>BSc Computer & Communication Engineering. I design things that can be built.</p>
+          <p>A Computer & Communication Engineering degree means my designs respect how things get built.</p>
         </div>
         <div class="ab ab--test">
           <span class="ab__ico">{icon("check", 28)}</span>
-          <h3>Design, then test</h3>
-          <p>Nothing reaches developers untested.</p>
+          <h3>Tested before handoff</h3>
+          <p>Every flow is checked before a developer sees it.</p>
         </div>
         <div class="ab ab--tools">
           <h3>Tools</h3>
@@ -259,7 +259,7 @@ PAGE = f'''<!DOCTYPE html>
         <div class="ab ab--lang">
           <p class="ab__ar" lang="ar" dir="rtl">عربي</p>
           <p class="ab__en">English</p>
-          <p class="ab__cap">Interfaces in both, natively</p>
+          <p class="ab__cap">Arabic and English, right from the first screen</p>
         </div>
       </div>
     </section>
@@ -269,7 +269,7 @@ PAGE = f'''<!DOCTYPE html>
         <div class="section__head section__head--row">
           <div>
             <p class="label">Services</p>
-            <h2>What I can do for you</h2>
+            <h2>How I can help</h2>
           </div>
           <a href="#contact" class="btn btn--orange">Get a quote {icon("arrow", 18)}</a>
         </div>
@@ -290,7 +290,7 @@ PAGE = f'''<!DOCTYPE html>
         <div class="section__head section__head--row">
           <div>
             <p class="label">Client reviews</p>
-            <h2>What clients say</h2>
+            <h2>In my clients' words</h2>
           </div>
           <div class="rev-summary"><span class="platform-tag platform-tag--upwork">Upwork</span><p>Real reviews from Upwork clients, copied word for word.</p></div>
         </div>
@@ -305,16 +305,16 @@ PAGE = f'''<!DOCTYPE html>
       <div class="wrap contact__inner">
         <div class="contact__left">
           <p class="avail"><span class="dot" aria-hidden="true"></span>Available for new projects</p>
-          <h2>Got a product idea?<br>Let's make it work.</h2>
-          <p class="contact__lead">Pick the way that suits you. I reply within 24 hours.</p>
+          <h2>Got an idea?<br>Let's design it right.</h2>
+          <p class="contact__lead">Pick whatever's easiest. I reply within 24 hours.</p>
           <div class="ways">
-            <a class="way way--wa" href="{WHATSAPP}" rel="noopener"><span class="way__ico">{icon("wa", 24)}</span><span class="way__txt"><b>Chat on WhatsApp</b><span>Fastest for quick questions</span></span><span class="way__go">{icon("arrow", 20)}</span></a>
-            <a class="way" href="{BOOKING}" rel="noopener"><span class="way__ico">{icon("cal", 24)}</span><span class="way__txt"><b>Book a meeting</b><span>30-minute video call about your project</span></span><span class="way__go">{icon("arrow", 20)}</span></a>
-            <div class="way"><span class="way__ico">{icon("mail", 24)}</span><span class="way__txt"><b><a href="mailto:{EMAIL}">{EMAIL}</a></b><span>For briefs and files</span></span><button class="copy" data-copy="{EMAIL}" type="button">Copy</button></div>
+            <a class="way way--wa" href="{WHATSAPP}" rel="noopener"><span class="way__ico">{icon("wa", 24)}</span><span class="way__txt"><b>Chat on WhatsApp</b><span>Fastest way to reach me</span></span><span class="way__go">{icon("arrow", 20)}</span></a>
+            <a class="way" href="{BOOKING}" rel="noopener"><span class="way__ico">{icon("cal", 24)}</span><span class="way__txt"><b>Book a meeting</b><span>A 30-minute video call to talk it through</span></span><span class="way__go">{icon("arrow", 20)}</span></a>
+            <div class="way"><span class="way__ico">{icon("mail", 24)}</span><span class="way__txt"><b><a href="mailto:{EMAIL}">{EMAIL}</a></b><span>Best for briefs and files</span></span><button class="copy" data-copy="{EMAIL}" type="button">Copy</button></div>
           </div>
           <ol class="next">
-            <li><span>1</span>You send the idea</li>
-            <li><span>2</span>We talk it through</li>
+            <li><span>1</span>You share the idea</li>
+            <li><span>2</span>We agree on scope</li>
             <li><span>3</span>You get a clear quote</li>
           </ol>
         </div>
