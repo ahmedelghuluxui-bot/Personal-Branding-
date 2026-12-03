@@ -194,7 +194,6 @@ PAGE = f'''<!DOCTYPE html>
     </section>
 
     <section class="clients" aria-label="Teams I've designed for">
-      <p class="clients__label">Brands I've designed for in Saudi Arabia, the UAE, the US and Europe</p>
       <div class="marquee">
         <ul class="marquee__track">{client_items()}</ul>
         <ul class="marquee__track" aria-hidden="true">{client_items()}</ul>
