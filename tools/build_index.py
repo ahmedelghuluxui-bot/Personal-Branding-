@@ -133,13 +133,20 @@ def process():
 
 # (quote, project, rating, date, platform, who)
 REVIEWS = [
-    ("Ahmed and his team were very professional and they were on time and wonderfully helpful, I asked for something but they exceeded the requirements in an amazing way, they gave me a very nice design and I am very satisfied with it. We will definitely have another job", "Mobile app UX redesign", "5.0", "Feb 2022", "upwork", None),
+    ("We came to Ahmed after a bad experience with another designer. Ahmed quickly understood our needs, from a content point of view and an artistic point of view. He was able to quickly pick up where we left off, and deliver a clean, easy to navigate and professional design. He was an excellent communicator, very collaborative and was able to deliver results in a short time-frame. I strongly recommend Ahmed for designing your website!", "Website UI/UX design · France", "5.0", "2026", "fiverr", None),
     ("Ahmad delivered a top-notch design with great attention to detail, despite his challenging situation. He exceeded my expectations, and I highly recommend him for any design work.", "Mobile design in Figma", "5.0", "Oct 2024", "upwork", None),
+    ("We hired him to do a Figma design for us. His attention to detail was excellent, and the delivery was on time. We couldn\u2019t be happier with the results.", "Website UI/UX design · Australia", "5.0", "2026", "fiverr", None),
+    ("Ahmed and his team were very professional and they were on time and wonderfully helpful, I asked for something but they exceeded the requirements in an amazing way, they gave me a very nice design and I am very satisfied with it. We will definitely have another job", "Mobile app UX redesign", "5.0", "Feb 2022", "upwork", None),
+    ("Ahmed's work in website design was brilliant! I was worried about paying over budget but he went above and beyond to exceed expectations. Working with him was easy and we'll definitely be back for more! Thank you.", "Website UI/UX design · France", "5.0", "2025", "fiverr", None),
     ("Ahmed was incredibly responsive and efficient in incorporating feedback into the designs. His remarkable design skills and deep understanding of the job ensured the final product exceeded expectations.", "Food discovery app", "4.7", "Jul 2024", "upwork", None),
     ("Ahmed E. was hired by my company to help with the creation of E-commerce sales channels. He was very reliable, responsive, supportive, and a problem solver. I would hire him again, and I highly recommend him.", "E-commerce sales channels", "5.0", "Jun 2021", "upwork", "Montasser A."),
+    ("He was so helpful and attentive to every detail that is making the work become as perfect as I wanted it", "App design · Saudi Arabia", "5.0", "2025", "fiverr", None),
     ("Throughout the project, Ahmad was an excellent communicator and collaborator. He took the time to understand our requirements and provided valuable feedback to ensure that the final product met our…", "Social media app (iOS & Android) & website", "5.0", "Mar 2023", "upwork", None),
+    ("Happy with deliverables quality on time Not the last time I will work with Ahmed", "App design · Saudi Arabia", "5.0", "2024", "fiverr", None),
     ("He designs for me an e-commerce website, and he was committed to the time and delivered with very high quality and on time.", "E-commerce website", "5.0", "Apr 2021", "upwork", "Maher A."),
+    ("The received work was perfect and completed the work before the time without any delay. cooperative and understanding of what to do, I highly recommend for all UI/UX related services", "Website UI/UX design · Saudi Arabia", "5.0", "2022", "fiverr", None),
     ("Ahmed and his team were very responsive when the project needs multiple edits, they are focused on doing their best to help a client.", "Gifting app UI/UX", "4.4", "Jul 2022", "upwork", None),
+    ("Thank you so much! Great and speedy communication!", "App design · United States", "5.0", "2023", "fiverr", None),
     ("Ahmed was excellent and completed the job perfectly.", "Web designer", "5.0", "May 2023", "upwork", None),
     ("Thank u ahmad for your kindness and great work", "UI/UX for an Arabic app", "5.0", "Mar 2024", "upwork", None),
 ]
@@ -324,7 +331,7 @@ PAGE = f'''<!DOCTYPE html>
             <p class="label">Client reviews</p>
             <h2>In my clients' words</h2>
           </div>
-          <div class="rev-summary"><span class="platform-tag platform-tag--upwork">Upwork</span><p>Real reviews from Upwork clients, copied word for word.</p></div>
+          <div class="rev-summary"><span class="platform-tag platform-tag--upwork">Upwork</span><span class="platform-tag platform-tag--fiverr">Fiverr</span><p>Real reviews from Upwork and Fiverr clients, copied word for word.</p></div>
         </div>
         <div class="reviews-wrap">
           <ul class="reviews" id="reviews">{reviews()}</ul>
