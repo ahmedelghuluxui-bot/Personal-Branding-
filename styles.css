@@ -421,6 +421,18 @@ a.way:hover .way__go { opacity: 1; }
 .hero__lead { max-width: 34ch; }
 .client img[src$="qeema.png"] { filter: brightness(.6) saturate(1.4); }
 .client:hover img[src$="qeema.png"] { filter: none; }
+
+/* Shots */
+.shot { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: zoom-in; width: 100%; }
+.card--shot .cover::after { content: "View shot"; }
+.shot:hover .cover::after, .shot:focus-visible .cover::after { opacity: 1; transform: none; }
+.shot:hover .cover--img img { transform: scale(1.04); }
+.shot:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px; border-radius: var(--radius); }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: min(1200px, 94vw); width: 100%; overflow: visible; }
+.lightbox::backdrop { background: rgba(14,17,22,.82); backdrop-filter: blur(4px); }
+.lightbox img { display: block; width: auto; max-width: 100%; height: auto; max-height: 82vh; margin: 0 auto; border-radius: 20px; }
+.lightbox__title { color: #fff; text-align: center; margin-top: 14px; font-weight: 600; }
+.lightbox__close { position: absolute; top: -52px; right: 0; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); font-size: 28px; line-height: 1; cursor: pointer; }
 /* ---------- Case study pages ---------- */
 .cs-hero { padding: 56px 0 40px; }
 .back { display: inline-flex; gap: 8px; text-decoration: none; font-weight: 600; color: var(--muted); margin-bottom: 40px; }

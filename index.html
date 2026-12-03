@@ -95,6 +95,7 @@
           <button type="button" class="filter" aria-pressed="false" data-filter="mobile">Mobile</button>
           <button type="button" class="filter" aria-pressed="false" data-filter="web">Web</button>
           <button type="button" class="filter" aria-pressed="false" data-filter="audit">Audit</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="shots">Shots</button>
         </div>
       </div>
       <ul class="work">
@@ -153,6 +154,55 @@
             <div class="card__meta"><h3>Qeema Voice <span class="badge">Concept</span></h3><p>Arabic voice-over marketplace</p></div>
             <ul class="tags"><li>Website</li><li>Arabic RTL</li></ul>
           </a>
+        </li>
+        <li class="card card--shot is-hidden" data-cat="shots">
+          <button type="button" class="card__link shot" data-full="assets/shots/aqar-dashboard.webp" data-title="Aqar bot · Dashboard">
+            <div class="cover cover--img"><img src="assets/shots/aqar-dashboard.webp" alt="" loading="lazy" width="1600" height="1200"></div>
+            <div class="card__meta"><h3>Aqar bot · Dashboard</h3><p>Admin dashboard for an Arabic real-estate bot</p></div>
+            <ul class="tags"><li>Web</li><li>Arabic RTL</li></ul>
+          </button>
+        </li>
+        <li class="card card--shot is-hidden" data-cat="shots">
+          <button type="button" class="card__link shot" data-full="assets/shots/aqar-mobile.webp" data-title="Aqar bot · Mobile">
+            <div class="cover cover--img"><img src="assets/shots/aqar-mobile.webp" alt="" loading="lazy" width="1600" height="1200"></div>
+            <div class="card__meta"><h3>Aqar bot · Mobile</h3><p>Chat-first flow to buy or sell property</p></div>
+            <ul class="tags"><li>Mobile</li><li>Arabic RTL</li></ul>
+          </button>
+        </li>
+        <li class="card card--shot is-hidden" data-cat="shots">
+          <button type="button" class="card__link shot" data-full="assets/shots/nojeeb-brand.webp" data-title="Nojeeb · Brand">
+            <div class="cover cover--img"><img src="assets/shots/nojeeb-brand.webp" alt="" loading="lazy" width="1600" height="1200"></div>
+            <div class="card__meta"><h3>Nojeeb · Brand</h3><p>Logo and brand guidelines for a tutoring app</p></div>
+            <ul class="tags"><li>Branding</li><li>Logo</li></ul>
+          </button>
+        </li>
+        <li class="card card--shot is-hidden" data-cat="shots">
+          <button type="button" class="card__link shot" data-full="assets/shots/pulse-design-system.webp" data-title="Pulse IoT · Design system">
+            <div class="cover cover--img"><img src="assets/shots/pulse-design-system.webp" alt="" loading="lazy" width="1600" height="1200"></div>
+            <div class="card__meta"><h3>Pulse IoT · Design system</h3><p>Components and tokens for an IoT platform</p></div>
+            <ul class="tags"><li>Design system</li></ul>
+          </button>
+        </li>
+        <li class="card card--shot is-hidden" data-cat="shots">
+          <button type="button" class="card__link shot" data-full="assets/shots/pulse-profile.webp" data-title="Pulse IoT · Company profile">
+            <div class="cover cover--img"><img src="assets/shots/pulse-profile.webp" alt="" loading="lazy" width="1600" height="1200"></div>
+            <div class="card__meta"><h3>Pulse IoT · Company profile</h3><p>Print profile for a Dubai IoT company</p></div>
+            <ul class="tags"><li>Print</li><li>Marketing</li></ul>
+          </button>
+        </li>
+        <li class="card card--shot is-hidden" data-cat="shots">
+          <button type="button" class="card__link shot" data-full="assets/shots/roadz-onboarding.webp" data-title="Roadz · Onboarding">
+            <div class="cover cover--img"><img src="assets/shots/roadz-onboarding.webp" alt="" loading="lazy" width="1600" height="1200"></div>
+            <div class="card__meta"><h3>Roadz · Onboarding</h3><p>Roadside-assistance app onboarding</p></div>
+            <ul class="tags"><li>Mobile</li><li>Illustration</li></ul>
+          </button>
+        </li>
+        <li class="card card--shot is-hidden" data-cat="shots">
+          <button type="button" class="card__link shot" data-full="assets/shots/twe-onboarding.webp" data-title="Twe · Onboarding">
+            <div class="cover cover--img"><img src="assets/shots/twe-onboarding.webp" alt="" loading="lazy" width="1600" height="1200"></div>
+            <div class="card__meta"><h3>Twe · Onboarding</h3><p>Career app onboarding for students</p></div>
+            <ul class="tags"><li>Mobile</li></ul>
+          </button>
         </li>
       </ul>
     </section>
@@ -283,6 +333,11 @@
     </div>
   </footer>
 
+  <dialog class="lightbox" id="lightbox" aria-label="Shot preview">
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <img src="" alt="">
+    <p class="lightbox__title"></p>
+  </dialog>
   <script src="main.js"></script>
 </body>
 </html>

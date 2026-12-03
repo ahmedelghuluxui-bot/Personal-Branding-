@@ -54,8 +54,20 @@
   filters.forEach(btn => btn.addEventListener('click', () => {
     const f = btn.dataset.filter;
     filters.forEach(b => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
-    document.querySelectorAll('.work .card').forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.cat !== f));
+    document.querySelectorAll('.work .card').forEach(c => c.classList.toggle('is-hidden', f === 'all' ? c.dataset.cat === 'shots' : c.dataset.cat !== f));
   }));
+
+  // Shots lightbox
+  const lb = document.getElementById('lightbox');
+  if (lb) {
+    const lbImg = lb.querySelector('img'), lbT = lb.querySelector('.lightbox__title');
+    document.querySelectorAll('.shot').forEach(s => s.addEventListener('click', () => {
+      lbImg.src = s.dataset.full; lbImg.alt = s.dataset.title; lbT.textContent = s.dataset.title;
+      lb.showModal();
+    }));
+    lb.querySelector('.lightbox__close').addEventListener('click', () => lb.close());
+    lb.addEventListener('click', (ev) => { if (ev.target === lb) lb.close(); });
+  }
 
   // Reviews carousel
   const rv = document.getElementById('reviews');

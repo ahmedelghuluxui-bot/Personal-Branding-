@@ -20,6 +20,17 @@ WORK = [
     ("qeema-voice", "Qeema Voice", "Arabic voice-over marketplace", "web", ["Website", "Arabic RTL"], True),
 ]
 
+# Shots: smaller pieces that are not full case studies (slug, title, line, tags)
+SHOTS = [
+    ("aqar-dashboard", "Aqar bot · Dashboard", "Admin dashboard for an Arabic real-estate bot", ["Web", "Arabic RTL"]),
+    ("aqar-mobile", "Aqar bot · Mobile", "Chat-first flow to buy or sell property", ["Mobile", "Arabic RTL"]),
+    ("nojeeb-brand", "Nojeeb · Brand", "Logo and brand guidelines for a tutoring app", ["Branding", "Logo"]),
+    ("pulse-design-system", "Pulse IoT · Design system", "Components and tokens for an IoT platform", ["Design system"]),
+    ("pulse-profile", "Pulse IoT · Company profile", "Print profile for a Dubai IoT company", ["Print", "Marketing"]),
+    ("roadz-onboarding", "Roadz · Onboarding", "Roadside-assistance app onboarding", ["Mobile", "Illustration"]),
+    ("twe-onboarding", "Twe · Onboarding", "Career app onboarding for students", ["Mobile"]),
+]
+
 # Clients: (name, logo file or None for a wordmark, css class)
 CLIENTS = [
     ("OTO", "oto.svg", "logo--tall"), ("Dukkanah", "dukkanah.svg", ""), ("Bondai", "bondai.png", "logo--mark"),
@@ -83,6 +94,19 @@ def work_cards():
             <div class="card__meta"><h3>{e(name)}{badge}</h3><p>{e(sub)}</p></div>
             <ul class="tags">{t}</ul>
           </a>
+        </li>''')
+    return "\n        ".join(out)
+
+def shot_cards():
+    out = []
+    for slug, title, line, tags in SHOTS:
+        t = "".join(f"<li>{e(x)}</li>" for x in tags)
+        out.append(f'''<li class="card card--shot is-hidden" data-cat="shots">
+          <button type="button" class="card__link shot" data-full="assets/shots/{slug}.webp" data-title="{e(title)}">
+            <div class="cover cover--img"><img src="assets/shots/{slug}.webp" alt="" loading="lazy" width="1600" height="1200"></div>
+            <div class="card__meta"><h3>{e(title)}</h3><p>{e(line)}</p></div>
+            <ul class="tags">{t}</ul>
+          </button>
         </li>''')
     return "\n        ".join(out)
 
@@ -225,10 +249,12 @@ PAGE = f'''<!DOCTYPE html>
           <button type="button" class="filter" aria-pressed="false" data-filter="mobile">Mobile</button>
           <button type="button" class="filter" aria-pressed="false" data-filter="web">Web</button>
           <button type="button" class="filter" aria-pressed="false" data-filter="audit">Audit</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="shots">Shots</button>
         </div>
       </div>
       <ul class="work">
         {work_cards()}
+        {shot_cards()}
       </ul>
     </section>
 
@@ -358,6 +384,11 @@ PAGE = f'''<!DOCTYPE html>
     </div>
   </footer>
 
+  <dialog class="lightbox" id="lightbox" aria-label="Shot preview">
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <img src="" alt="">
+    <p class="lightbox__title"></p>
+  </dialog>
   <script src="main.js"></script>
 </body>
 </html>
