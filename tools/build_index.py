@@ -5,6 +5,8 @@ e = html.escape
 
 WHATSAPP = "https://wa.me/970597741745?text=" + "Hi%20Ahmed%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project."
 EMAIL = "ahmedelghuluxui@gmail.com"
+# Swap for a Calendly / Google Calendar booking link when ready
+BOOKING = "https://wa.me/970597741745?text=" + "Hi%20Ahmed%2C%20I%27d%20like%20to%20book%20a%20meeting%20about%20a%20project.%20When%20are%20you%20free%3F"
 
 # (slug, name, one-liner, category, tags, concept)
 WORK = [
@@ -58,6 +60,8 @@ ICONS = {
     "mail": '<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>',
     "in": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10.5V17"/>',
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "cal": '<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     "up": '<path d="M12 19V5M6 11l6-6 6 6"/>',
 }
 def icon(name, size=24):
@@ -175,9 +179,8 @@ PAGE = f'''<!DOCTYPE html>
         <p class="hero__lead">UX/UI designer for apps, websites and dashboards. Designed, tested, ready to build.</p>
         <div class="hero__ctas">
           <a href="#contact" class="btn btn--blue btn--lg">Start your project {icon("arrow", 20)}</a>
-          <a href="{WHATSAPP}" class="btn btn--ghost btn--lg" rel="noopener">{icon("wa", 20)} Free 15-min call</a>
+          <a href="{BOOKING}" class="btn btn--ghost btn--lg" rel="noopener">{icon("cal", 20)} Book a meeting</a>
         </div>
-        <p class="hero__proof"><span class="stars" aria-hidden="true">★★★★★</span> 34 projects delivered on Upwork</p>
       </div>
       <div class="hero__art" aria-hidden="true">
         <div class="stage">
@@ -198,11 +201,17 @@ PAGE = f'''<!DOCTYPE html>
       </div>
     </section>
 
-    <section class="stats wrap" aria-label="In numbers">
-      <div class="stat-card"><span class="stat-card__num" data-count="34">34</span><p>projects delivered on Upwork</p></div>
-      <div class="stat-card"><span class="stat-card__num" data-count="6" data-suffix="+">6+</span><p>years designing products</p></div>
-      <div class="stat-card"><span class="stat-card__num" data-count="4">4</span><p>markets: KSA, UAE, US, Europe</p></div>
-      <div class="stat-card stat-card--blue"><span class="stat-card__num">AR<span>/</span>EN</span><p>Native right-to-left and left-to-right</p></div>
+    <section class="impact wrap" aria-label="In numbers">
+      <div class="impact__head">
+        <p class="label">Why teams hire me</p>
+        <p class="impact__statement">Six years turning messy flows into products people <em>actually use</em>, for startups and teams across four markets.</p>
+      </div>
+      <ul class="impact__grid">
+        <li class="metric"><span class="metric__num" data-count="6" data-suffix="+">6+</span><span class="metric__txt"><b>Years</b> designing apps, websites and dashboards</span></li>
+        <li class="metric"><span class="metric__num" data-count="13">13</span><span class="metric__txt"><b>Brands</b> I've designed for, from startups to scale-ups</span></li>
+        <li class="metric"><span class="metric__num" data-count="4">4</span><span class="metric__txt"><b>Markets</b>: Saudi Arabia, the UAE, the US and Europe</span></li>
+        <li class="metric metric--lang"><span class="metric__num">AR<i>/</i>EN</span><span class="metric__txt"><b>Bilingual</b> interfaces, right-to-left and left-to-right</span></li>
+      </ul>
     </section>
 
     <section class="section wrap" id="work">
@@ -242,15 +251,6 @@ PAGE = f'''<!DOCTYPE html>
           <span class="ab__ico">{icon("check", 28)}</span>
           <h3>Design, then test</h3>
           <p>Nothing reaches developers untested.</p>
-        </div>
-        <div class="ab ab--path">
-          <h3>Path</h3>
-          <ol class="path">
-            <li><b>2020</b><span>Freelance on Upwork</span></li>
-            <li><b>2021</b><span>Rafraf, UX Waves</span></li>
-            <li><b>2022</b><span>Bondai</span></li>
-            <li><b>2024</b><span>OTO</span></li>
-          </ol>
         </div>
         <div class="ab ab--tools">
           <h3>Tools</h3>
@@ -292,7 +292,7 @@ PAGE = f'''<!DOCTYPE html>
             <p class="label">Client reviews</p>
             <h2>What clients say</h2>
           </div>
-          <div class="rev-summary"><span class="platform-tag platform-tag--upwork">Upwork</span><p>Real reviews from 34 completed jobs, copied word for word.</p></div>
+          <div class="rev-summary"><span class="platform-tag platform-tag--upwork">Upwork</span><p>Real reviews from Upwork clients, copied word for word.</p></div>
         </div>
         <div class="reviews-wrap">
           <ul class="reviews" id="reviews">{reviews()}</ul>
@@ -304,18 +304,22 @@ PAGE = f'''<!DOCTYPE html>
     <section class="contact" id="contact">
       <div class="wrap contact__inner">
         <div class="contact__left">
-          <p class="label label--light">Contact</p>
+          <p class="avail"><span class="dot" aria-hidden="true"></span>Available for new projects</p>
           <h2>Got a product idea?<br>Let's make it work.</h2>
-          <p class="contact__lead">Reply within 24 hours. First call is free.</p>
-          <a class="btn btn--wa btn--lg" href="{WHATSAPP}" rel="noopener">{icon("wa", 22)} Chat on WhatsApp</a>
-          <ul class="contact__list">
-            <li>{icon("mail", 20)}<a href="mailto:{EMAIL}">{EMAIL}</a><button class="copy" data-copy="{EMAIL}" type="button">Copy</button></li>
-            <li>{icon("wa", 20)}<a href="{WHATSAPP}" rel="noopener">+970 59 774 1745</a></li>
-            <li>{icon("in", 20)}<a href="https://www.linkedin.com/in/ahmed-elghuluxuidesigner" rel="noopener">/in/ahmed-elghuluxuidesigner</a></li>
-          </ul>
+          <p class="contact__lead">Pick the way that suits you. I reply within 24 hours.</p>
+          <div class="ways">
+            <a class="way way--wa" href="{WHATSAPP}" rel="noopener"><span class="way__ico">{icon("wa", 24)}</span><span class="way__txt"><b>Chat on WhatsApp</b><span>Fastest for quick questions</span></span><span class="way__go">{icon("arrow", 20)}</span></a>
+            <a class="way" href="{BOOKING}" rel="noopener"><span class="way__ico">{icon("cal", 24)}</span><span class="way__txt"><b>Book a meeting</b><span>30-minute video call about your project</span></span><span class="way__go">{icon("arrow", 20)}</span></a>
+            <div class="way"><span class="way__ico">{icon("mail", 24)}</span><span class="way__txt"><b><a href="mailto:{EMAIL}">{EMAIL}</a></b><span>For briefs and files</span></span><button class="copy" data-copy="{EMAIL}" type="button">Copy</button></div>
+          </div>
+          <ol class="next">
+            <li><span>1</span>You send the idea</li>
+            <li><span>2</span>We talk it through</li>
+            <li><span>3</span>You get a clear quote</li>
+          </ol>
         </div>
         <form class="form" id="contact-form" action="https://formsubmit.co/{EMAIL}" method="POST" novalidate>
-          <h3>Tell me about your project</h3>
+          <div class="form__head"><h3>Tell me about your project</h3><p>{icon("clock", 18)} Takes about a minute</p></div>
           <input type="hidden" name="_subject" value="New project inquiry from your portfolio">
           <input type="hidden" name="_template" value="table">
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">

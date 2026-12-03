@@ -28,7 +28,7 @@
 
   // Reveal on scroll + count up + process line
   if (!reduce && 'IntersectionObserver' in window) {
-    const targets = document.querySelectorAll('.section__head, .card, .svc, .step, .ab, .stat-card, .review, .contact__inner, .cs-section, .cs-fig');
+    const targets = document.querySelectorAll('.section__head, .card, .svc, .step, .ab, .stat-card, .metric, .review, .contact__inner, .cs-section, .cs-fig');
     targets.forEach(t => t.classList.add('reveal'));
     const io = new IntersectionObserver((entries) => {
       entries.forEach(en => {
