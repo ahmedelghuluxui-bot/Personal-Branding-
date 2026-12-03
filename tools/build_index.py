@@ -306,12 +306,7 @@ PAGE = f'''<!DOCTYPE html>
         <div class="contact__left">
           <p class="avail"><span class="dot" aria-hidden="true"></span>Available for new projects</p>
           <h2>Got an idea?<br>Let's design it right.</h2>
-          <p class="contact__lead">Pick whatever's easiest. I reply within 24 hours.</p>
-          <div class="ways">
-            <a class="way way--wa" href="{WHATSAPP}" rel="noopener"><span class="way__ico">{icon("wa", 24)}</span><span class="way__txt"><b>Chat on WhatsApp</b><span>Fastest way to reach me</span></span><span class="way__go">{icon("arrow", 20)}</span></a>
-            <a class="way" href="{BOOKING}" rel="noopener"><span class="way__ico">{icon("cal", 24)}</span><span class="way__txt"><b>Book a meeting</b><span>A free 15-minute call on Calendly</span></span><span class="way__go">{icon("arrow", 20)}</span></a>
-            <div class="way"><span class="way__ico">{icon("mail", 24)}</span><span class="way__txt"><b><a href="mailto:{EMAIL}">{EMAIL}</a></b><span>Best for briefs and files</span></span><button class="copy" data-copy="{EMAIL}" type="button">Copy</button></div>
-          </div>
+          <p class="contact__lead">Tell me a little about it. I reply within 24 hours.</p>
           <ol class="next">
             <li><span>1</span>You share the idea</li>
             <li><span>2</span>We agree on scope</li>
