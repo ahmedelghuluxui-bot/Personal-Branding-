@@ -1,0 +1,369 @@
+"""Generates index.html. Edit the data lists below, then run: python3 tools/build_index.py"""
+import html, os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+e = html.escape
+
+WHATSAPP = "https://wa.me/970597741745?text=" + "Hi%20Ahmed%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project."
+EMAIL = "ahmedelghuluxui@gmail.com"
+
+# (slug, name, one-liner, category, tags, concept)
+WORK = [
+    ("delivery", "Delivery App", "Send anything across Dubai, in Arabic", "mobile", ["iOS & Android", "Arabic RTL"], False),
+    ("dukkanah", "Dukkanah", "Artisanal e-commerce store", "web", ["Responsive web", "Design system"], False),
+    ("kinas", "Kinas", "Tree-planting & volunteering app", "mobile", ["Mobile", "Arabic & English"], False),
+    ("gifting", "Gifting App", "Social gifting & split payments", "mobile", ["Mobile", "Payments"], False),
+    ("salis", "Salis", "Arabic school for kids", "web", ["Website", "Education"], False),
+    ("ux-audit", "Children's clinic UX audit", "18 findings · WCAG 2.2 · Dubai", "audit", ["Audit", "Healthcare"], False),
+    ("metro-defits", "Metro Defits", "Strip-out contractor, Melbourne", "web", ["Website", "HTML build"], True),
+    ("qeema-voice", "Qeema Voice", "Arabic voice-over marketplace", "web", ["Website", "Arabic RTL"], True),
+]
+
+# Clients: (name, logo file or None for a wordmark, css class)
+CLIENTS = [
+    ("OTO", None, "wm wm--bold"), ("Dukkanah", "dukkanah.svg", ""), ("Bondai", None, "wm"),
+    ("Kinas", "kinas.svg", ""), ("Youmna", None, "wm wm--serif"), ("Rafraf", None, "wm wm--bold"),
+    ("Salis", "salis.png", "logo--tall"), ("Panda Voice-over", None, "wm"), ("Denaj", "denaj.svg", ""),
+    ("Trading Planner", None, "wm wm--serif"), ("Metro Defits", "metro.svg", "logo--mark"), ("Qeema Voice", None, "wm wm--ar"),
+    ("UX Waves", None, "wm"),
+]
+
+SERVICES = [
+    ("phone", "Mobile apps", ["iOS & Android", "Flows", "Prototypes"]),
+    ("browser", "Websites", ["Landing pages", "E-commerce", "Responsive"]),
+    ("chart", "SaaS dashboards", ["Data-heavy UI", "Admin panels"]),
+    ("search", "UX audits", ["Heuristics", "WCAG 2.2", "Fix list"]),
+    ("grid", "Design systems", ["Components", "Tokens", "Docs"]),
+    ("check", "Testing & design QA", ["Usability tests", "Build review"]),
+]
+
+PROCESS = [
+    ("search", "Understand", "Goals, users, competitors"),
+    ("flow", "Structure", "Flows & wireframes"),
+    ("pen", "Design", "UI & prototypes"),
+    ("check", "Test", "Real users, real fixes"),
+    ("send", "Hand off", "Specs & design QA"),
+]
+
+ICONS = {
+    "phone": '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    "browser": '<rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01"/>',
+    "chart": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    "search": '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+    "grid": '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>',
+    "check": '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9.5"/>',
+    "flow": '<rect x="2.5" y="3" width="7" height="5" rx="1.5"/><rect x="14.5" y="16" width="7" height="5" rx="1.5"/><path d="M6 8v4.5a2 2 0 0 0 2 2h8a2 2 0 0 1 2 2V16"/>',
+    "pen": '<path d="m15 4 5 5L9 20H4v-5z"/><path d="m13 6 5 5"/>',
+    "send": '<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
+    "wa": '<path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-2z"/>',
+    "mail": '<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>',
+    "in": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10.5V17"/>',
+    "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "up": '<path d="M12 19V5M6 11l6-6 6 6"/>',
+}
+def icon(name, size=24):
+    return f'<svg class="ico" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+
+def work_cards():
+    out = []
+    for i, (slug, name, sub, cat, tags, concept) in enumerate(WORK):
+        badge = ' <span class="badge">Concept</span>' if concept else ""
+        if slug == "ux-audit":
+            cover = '<div class="cover cover--audit" aria-hidden="true"><span class="au-big">18<small>findings</small></span><span class="au"><i></i><i></i><i></i></span></div>'
+        else:
+            cover = f'<div class="cover cover--img"><img src="assets/work/{slug}/cover.webp" alt="" loading="lazy" width="1600" height="1200"></div>'
+        t = "".join(f"<li>{e(x)}</li>" for x in tags)
+        out.append(f'''<li class="card" data-cat="{cat}">
+          <a href="work/{slug}.html" class="card__link">
+            {cover}
+            <div class="card__meta"><h3>{e(name)}{badge}</h3><p>{e(sub)}</p></div>
+            <ul class="tags">{t}</ul>
+          </a>
+        </li>''')
+    return "\n        ".join(out)
+
+def client_items():
+    out = []
+    for name, logo, cls in CLIENTS:
+        if logo:
+            out.append(f'<li class="client {cls}"><img src="assets/clients/{logo}" alt="{e(name)}" loading="lazy"></li>')
+        else:
+            label = "قيمة فويس" if "wm--ar" in cls else name
+            out.append(f'<li class="client {cls}" lang="{"ar" if "wm--ar" in cls else "en"}"><span>{e(label)}</span></li>')
+    return "".join(out)
+
+def services():
+    return "".join(f'''<li class="svc"><span class="svc__ico">{icon(ic, 26)}</span><h3>{e(t)}</h3><ul class="svc__tags">{"".join(f"<li>{e(x)}</li>" for x in tags)}</ul></li>''' for ic, t, tags in SERVICES)
+
+def process():
+    return "".join(f'''<li class="step{' step--test' if t=='Test' else ''}"><span class="step__ico">{icon(ic, 24)}</span><span class="step__num">0{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>''' for i, (ic, t, d) in enumerate(PROCESS))
+
+# (quote, project, rating, date, platform, who)
+REVIEWS = [
+    ("Ahmed and his team were very professional and they were on time and wonderfully helpful, I asked for something but they exceeded the requirements in an amazing way, they gave me a very nice design and I am very satisfied with it. We will definitely have another job", "Mobile app UX redesign", "5.0", "Feb 2022", "upwork", None),
+    ("Ahmad delivered a top-notch design with great attention to detail, despite his challenging situation. He exceeded my expectations, and I highly recommend him for any design work.", "Mobile design in Figma", "5.0", "Oct 2024", "upwork", None),
+    ("Ahmed was incredibly responsive and efficient in incorporating feedback into the designs. His remarkable design skills and deep understanding of the job ensured the final product exceeded expectations.", "Food discovery app", "4.7", "Jul 2024", "upwork", None),
+    ("Ahmed E. was hired by my company to help with the creation of E-commerce sales channels. He was very reliable, responsive, supportive, and a problem solver. I would hire him again, and I highly recommend him.", "E-commerce sales channels", "5.0", "Jun 2021", "upwork", "Montasser A."),
+    ("Throughout the project, Ahmad was an excellent communicator and collaborator. He took the time to understand our requirements and provided valuable feedback to ensure that the final product met our…", "Social media app (iOS & Android) & website", "5.0", "Mar 2023", "upwork", None),
+    ("He designs for me an e-commerce website, and he was committed to the time and delivered with very high quality and on time.", "E-commerce website", "5.0", "Apr 2021", "upwork", "Maher A."),
+    ("Ahmed and his team were very responsive when the project needs multiple edits, they are focused on doing their best to help a client.", "Gifting app UI/UX", "4.4", "Jul 2022", "upwork", None),
+    ("Ahmed was excellent and completed the job perfectly.", "Web designer", "5.0", "May 2023", "upwork", None),
+    ("Thank u ahmad for your kindness and great work", "UI/UX for an Arabic app", "5.0", "Mar 2024", "upwork", None),
+]
+
+def stars(r):
+    full = int(float(r) + 0.25)
+    return "★" * full + '<span class="stars__off">' + "★" * (5 - full) + "</span>"
+
+def reviews():
+    out = []
+    for q, proj, r, d, plat, who in REVIEWS:
+        name = f"<strong>{e(who)}</strong>" if who else "<strong>Verified client</strong>"
+        out.append(f'''<li class="review"><div class="review__top"><span class="platform-tag platform-tag--{plat}">{plat.title()}</span><span class="review__rating"><span class="stars" aria-hidden="true">{stars(r)}</span> {r}</span></div><blockquote>&ldquo;{e(q)}&rdquo;</blockquote><p class="review__who">{name}<span>{e(proj)} · {e(d)}</span></p></li>''')
+    return "".join(out)
+
+KEY = '''<svg class="key" viewBox="-10 -10 150 150" aria-hidden="true">
+            <rect class="key__ring" x="4.5" y="4.5" width="91" height="91" rx="30" pathLength="1"/>
+            <g class="key__btn"><rect x="16" y="16" width="68" height="68" rx="21" fill="#0E1116"/>
+            <circle cx="45" cy="54" r="13" fill="none" stroke="#F6F4EF" stroke-width="9"/><path d="M61.5 41.5V67.5" stroke="#F6F4EF" stroke-width="9" stroke-linecap="round"/></g>
+            <g class="key__cur"><path d="M3 2L3 19L7.6 14.8L10.6 21.6L13.6 20.3L10.7 13.6L17 13.6Z" transform="translate(71.4 72.6) scale(1.984)" fill="#FF5A36" stroke="#F6F4EF" stroke-width="1.6" stroke-linejoin="round"/></g>
+          </svg>'''
+
+PAGE = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahmed El Ghul · UX/UI Product Designer</title>
+  <meta name="description" content="Ahmed El Ghul is a UX/UI product designer who designs and tests mobile apps, websites and SaaS dashboards for teams in Saudi Arabia, the UAE, the US and Europe.">
+  <meta property="og:title" content="Ahmed El Ghul · UX/UI Product Designer">
+  <meta property="og:description" content="Every click, considered. Product design for mobile apps, websites and SaaS dashboards.">
+  <meta property="og:image" content="assets/icon-512.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a href="#top" class="brand" aria-label="Ahmed El Ghul, UX/UI Product Designer, back to top">
+        <span class="brand__mark"><img src="assets/icon-light.svg" width="40" height="41" alt=""><span class="tooltip" role="tooltip">UX/UI Product Designer</span></span>
+        <span class="brand__name">Ahmed El Ghul</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="btn btn--dark btn--sm">Let's talk</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero wrap">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Taking new projects for January</p>
+        <h1 class="hero__title">I design products<br>people <span class="type" data-words="understand,trust,enjoy,come back to">understand</span><span class="caret" aria-hidden="true"></span></h1>
+        <p class="hero__lead">UX/UI designer for apps, websites and dashboards. Designed, tested, ready to build.</p>
+        <div class="hero__ctas">
+          <a href="#contact" class="btn btn--blue btn--lg">Start your project {icon("arrow", 20)}</a>
+          <a href="{WHATSAPP}" class="btn btn--ghost btn--lg" rel="noopener">{icon("wa", 20)} Free 15-min call</a>
+        </div>
+        <p class="hero__proof"><span class="stars" aria-hidden="true">★★★★★</span> 34 projects delivered on Upwork</p>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <div class="stage">
+          <span class="chip chip--1">Research</span>
+          <span class="chip chip--2">Prototype</span>
+          <span class="chip chip--3">{icon("check", 16)} Tested</span>
+          {KEY}
+          <span class="stage__tip">UX/UI Product Designer</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="clients" aria-label="Teams I've designed for">
+      <p class="clients__label">Trusted by teams in Saudi Arabia, the UAE, the US and Europe</p>
+      <div class="marquee">
+        <ul class="marquee__track">{client_items()}</ul>
+        <ul class="marquee__track" aria-hidden="true">{client_items()}</ul>
+      </div>
+    </section>
+
+    <section class="stats wrap" aria-label="In numbers">
+      <div class="stat-card"><span class="stat-card__num" data-count="34">34</span><p>projects delivered on Upwork</p></div>
+      <div class="stat-card"><span class="stat-card__num" data-count="6" data-suffix="+">6+</span><p>years designing products</p></div>
+      <div class="stat-card"><span class="stat-card__num" data-count="4">4</span><p>markets: KSA, UAE, US, Europe</p></div>
+      <div class="stat-card stat-card--blue"><span class="stat-card__num">AR<span>/</span>EN</span><p>Native right-to-left and left-to-right</p></div>
+    </section>
+
+    <section class="section wrap" id="work">
+      <div class="section__head section__head--row">
+        <div>
+          <p class="label">Selected work</p>
+          <h2>Case studies</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" class="filter is-on" aria-pressed="true" data-filter="all">All</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="mobile">Mobile</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="web">Web</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="audit">Audit</button>
+        </div>
+      </div>
+      <ul class="work">
+        {work_cards()}
+      </ul>
+    </section>
+
+    <section class="section wrap" id="about">
+      <div class="section__head">
+        <p class="label">About</p>
+        <h2>Judge my work,<br>not my location.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="ab ab--intro">
+          <p class="ab__big">Hi, I'm Ahmed. I design products for teams around the world from Gaza, Palestine.</p>
+          <p class="ab__route">Gaza <span>{icon("arrow", 28)}</span> Remote</p>
+        </div>
+        <div class="ab ab--eng">
+          <span class="ab__ico">{icon("grid", 28)}</span>
+          <h3>Engineer first</h3>
+          <p>BSc Computer & Communication Engineering. I design things that can be built.</p>
+        </div>
+        <div class="ab ab--test">
+          <span class="ab__ico">{icon("check", 28)}</span>
+          <h3>Design, then test</h3>
+          <p>Nothing reaches developers untested.</p>
+        </div>
+        <div class="ab ab--path">
+          <h3>Path</h3>
+          <ol class="path">
+            <li><b>2020</b><span>Freelance on Upwork</span></li>
+            <li><b>2021</b><span>Rafraf, UX Waves</span></li>
+            <li><b>2022</b><span>Bondai</span></li>
+            <li><b>2024</b><span>OTO</span></li>
+          </ol>
+        </div>
+        <div class="ab ab--tools">
+          <h3>Tools</h3>
+          <ul class="pills"><li>Figma</li><li>Figma Make</li><li>Claude Design</li><li>Photoshop</li><li>Illustrator</li></ul>
+        </div>
+        <div class="ab ab--lang">
+          <p class="ab__ar" lang="ar" dir="rtl">عربي</p>
+          <p class="ab__en">English</p>
+          <p class="ab__cap">Interfaces in both, natively</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="services">
+      <div class="wrap">
+        <div class="section__head section__head--row">
+          <div>
+            <p class="label">Services</p>
+            <h2>What I can do for you</h2>
+          </div>
+          <a href="#contact" class="btn btn--orange">Get a quote {icon("arrow", 18)}</a>
+        </div>
+        <ul class="services">{services()}</ul>
+      </div>
+    </section>
+
+    <section class="section wrap" id="process">
+      <div class="section__head">
+        <p class="label">How I work</p>
+        <h2>Five steps, no surprises.</h2>
+      </div>
+      <ol class="process">{process()}</ol>
+    </section>
+
+    <section class="section section--tint" id="testimonials">
+      <div class="wrap">
+        <div class="section__head section__head--row">
+          <div>
+            <p class="label">Client reviews</p>
+            <h2>What clients say</h2>
+          </div>
+          <div class="rev-summary"><span class="platform-tag platform-tag--upwork">Upwork</span><p>Real reviews from 34 completed jobs, copied word for word.</p></div>
+        </div>
+        <div class="reviews-wrap">
+          <ul class="reviews" id="reviews">{reviews()}</ul>
+          <div class="reviews__nav"><button type="button" class="round-btn" data-dir="-1" aria-label="Previous reviews">{icon("arrow", 20)}</button><button type="button" class="round-btn" data-dir="1" aria-label="Next reviews">{icon("arrow", 20)}</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact__inner">
+        <div class="contact__left">
+          <p class="label label--light">Contact</p>
+          <h2>Got a product idea?<br>Let's make it work.</h2>
+          <p class="contact__lead">Reply within 24 hours. First call is free.</p>
+          <a class="btn btn--wa btn--lg" href="{WHATSAPP}" rel="noopener">{icon("wa", 22)} Chat on WhatsApp</a>
+          <ul class="contact__list">
+            <li>{icon("mail", 20)}<a href="mailto:{EMAIL}">{EMAIL}</a><button class="copy" data-copy="{EMAIL}" type="button">Copy</button></li>
+            <li>{icon("wa", 20)}<a href="{WHATSAPP}" rel="noopener">+970 59 774 1745</a></li>
+            <li>{icon("in", 20)}<a href="https://www.linkedin.com/in/ahmed-elghuluxuidesigner" rel="noopener">/in/ahmed-elghuluxuidesigner</a></li>
+          </ul>
+        </div>
+        <form class="form" id="contact-form" action="https://formsubmit.co/{EMAIL}" method="POST" novalidate>
+          <h3>Tell me about your project</h3>
+          <input type="hidden" name="_subject" value="New project inquiry from your portfolio">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <fieldset class="chips">
+            <legend>What do you need?</legend>
+            <label><input type="radio" name="project_type" value="Mobile app" checked><span>Mobile app</span></label>
+            <label><input type="radio" name="project_type" value="Website"><span>Website</span></label>
+            <label><input type="radio" name="project_type" value="Dashboard"><span>Dashboard</span></label>
+            <label><input type="radio" name="project_type" value="UX audit"><span>UX audit</span></label>
+          </fieldset>
+          <div class="form__row">
+            <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
+            <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+          </div>
+          <label class="field"><span>A few lines about it</span><textarea name="message" rows="4" required></textarea></label>
+          <button class="btn btn--dark btn--lg btn--full" type="submit">Send message {icon("send", 18)}</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="assets/icon-light.svg" width="56" height="58" alt="">
+          <p class="footer__slogan">Every click,<br>considered.</p>
+        </div>
+        <nav class="footer__cols" aria-label="Footer">
+          <div><p class="label">Site</p><ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul></div>
+          <div><p class="label">Connect</p><ul><li><a href="https://www.linkedin.com/in/ahmed-elghuluxuidesigner" rel="noopener">LinkedIn</a></li><li><a href="{WHATSAPP}" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">Email</a></li></ul></div>
+          <div><p class="label">Hire me on</p><ul><li><a href="https://www.upwork.com/freelancers/~01b77cf8005a976f45" rel="noopener">Upwork</a></li><li><a href="https://www.fiverr.com/s/Emdkvmq" rel="noopener">Fiverr</a></li></ul></div>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="year">2026</span> Ahmed El Ghul <span class="ar" lang="ar" dir="rtl">أحمد الغول</span></p>
+        <p class="footer__time">Gaza <span id="gaza-time">--:--</span></p>
+        <a href="#top" class="totop">{icon("up", 18)} Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
+'''
+
+with open(os.path.join(ROOT, "index.html"), "w") as fh:
+    fh.write(PAGE)
+print("wrote index.html")
