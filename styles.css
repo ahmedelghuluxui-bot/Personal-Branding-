@@ -110,7 +110,7 @@ button { font: inherit; }
 .marquee__track { display: flex; align-items: center; gap: 64px; padding-right: 64px; flex: none; animation: marquee 40s linear infinite; }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-100%); } }
-.client { height: 48px; display: flex; align-items: center; flex: none; filter: grayscale(1); opacity: .55; transition: filter .3s, opacity .3s; }
+.client { height: 60px; display: flex; align-items: center; flex: none; filter: grayscale(1); opacity: .55; transition: filter .3s, opacity .3s; }
 .client:hover { filter: none; opacity: 1; }
 .client img { height: 44px; width: auto; }
 .client.logo--tall img { height: 52px; }
@@ -419,6 +419,8 @@ a.way:hover .way__go { opacity: 1; }
 .hero__title .hl i { font-style: normal; color: var(--orange); }
 .hero__title { font-size: clamp(52px, 7.4vw, 108px); line-height: .98; }
 .hero__lead { max-width: 34ch; }
+.client img[src$="qeema.png"] { filter: brightness(.6) saturate(1.4); }
+.client:hover img[src$="qeema.png"] { filter: none; }
 /* ---------- Case study pages ---------- */
 .cs-hero { padding: 56px 0 40px; }
 .back { display: inline-flex; gap: 8px; text-decoration: none; font-weight: 600; color: var(--muted); margin-bottom: 40px; }
