@@ -331,7 +331,9 @@ def audit_page(nxt):
   </main>
   {FOOT}'''
 
-ALL = P[:8] + [AUDIT] + P[8:]
+ORDER = ['ux-audit', 'metro-defits', 'qeema-voice', 'nojeeb', 'pulse-iot', 'aqar-bot', 'dukkanah', 'kinas', 'gifting', 'delivery', 'salis']  # newest first
+_by = {p["slug"]: p for p in P + [AUDIT]}
+ALL = [_by[k] for k in ORDER]
 for i, p in enumerate(ALL):
     nxt = ALL[(i + 1) % len(ALL)]
     out = audit_page(nxt) if p is AUDIT else page(p, nxt)

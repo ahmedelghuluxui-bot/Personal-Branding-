@@ -8,19 +8,19 @@ EMAIL = "ahmedelghuluxui@gmail.com"
 # Swap for a Calendly / Google Calendar booking link when ready
 BOOKING = "https://calendly.com/ahmedelghuluxui/new-meeting"
 
-# (slug, name, one-liner, category, tags, concept)
+# (slug, name, one-liner, category, tags, concept). Newest first.
 WORK = [
-    ("delivery", "Delivery App", "Send anything across Dubai, in Arabic", "mobile", ["iOS & Android", "Arabic RTL"], False),
-    ("dukkanah", "Dukkanah", "An online home for handmade goods", "web", ["Responsive web", "Design system"], False),
-    ("kinas", "Kinas", "Plant trees and join volunteer events", "mobile", ["Mobile", "Arabic & English"], False),
-    ("gifting", "Gifting App", "Group gifts, split in a few taps", "mobile", ["Mobile", "Payments"], False),
-    ("salis", "Salis", "Website for an Arabic school for kids", "web", ["Website", "Education"], False),
-    ("aqar-bot", "Aqar bot", "Buy or sell property by chatting", "mobile", ["Mobile & dashboard", "Arabic RTL"], False),
-    ("nojeeb", "Nojeeb", "Homework help from real teachers", "mobile", ["Mobile", "Brand"], False),
-    ("pulse-iot", "Pulse IoT", "Live corrosion monitoring for bridges and ports", "web", ["Web & mobile", "Design system"], False),
     ("ux-audit", "Children's clinic UX audit", "18 findings · WCAG 2.2 · Dubai", "audit", ["Audit", "Healthcare"], False),
     ("metro-defits", "Metro Defits", "Strip-out contractor, Melbourne", "web", ["Website", "HTML build"], True),
     ("qeema-voice", "Qeema Voice", "Arabic voice-over marketplace", "web", ["Website", "Arabic RTL"], True),
+    ("nojeeb", "Nojeeb", "Homework help from real teachers", "mobile", ["Mobile", "Brand"], False),
+    ("pulse-iot", "Pulse IoT", "Live corrosion monitoring for bridges and ports", "web", ["Web & mobile", "Design system"], False),
+    ("aqar-bot", "Aqar bot", "Buy or sell property by chatting", "mobile", ["Mobile & dashboard", "Arabic RTL"], False),
+    ("dukkanah", "Dukkanah", "An online home for handmade goods", "web", ["Responsive web", "Design system"], False),
+    ("kinas", "Kinas", "Plant trees and join volunteer events", "mobile", ["Mobile", "Arabic & English"], False),
+    ("gifting", "Gifting App", "Group gifts, split in a few taps", "mobile", ["Mobile", "Payments"], False),
+    ("delivery", "Delivery App", "Send anything across Dubai, in Arabic", "mobile", ["iOS & Android", "Arabic RTL"], False),
+    ("salis", "Salis", "Website for an Arabic school for kids", "web", ["Website", "Education"], False),
 ]
 
 FEATURED = {"delivery", "dukkanah", "aqar-bot", "nojeeb"}
