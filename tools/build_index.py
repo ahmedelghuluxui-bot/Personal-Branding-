@@ -22,9 +22,9 @@ WORK = [
 
 # Clients: (name, logo file or None for a wordmark, css class)
 CLIENTS = [
-    ("OTO", None, "wm wm--bold"), ("Dukkanah", "dukkanah.svg", ""), ("Bondai", None, "wm"),
-    ("Kinas", "kinas.svg", ""), ("Youmna", None, "wm wm--serif"), ("Rafraf", None, "wm wm--bold"),
-    ("Salis", "salis.png", "logo--tall"), ("Panda Voice-over", None, "wm"), ("Denaj", "denaj.svg", ""),
+    ("OTO", None, "wm wm--bold"), ("Dukkanah", "dukkanah.svg", ""), ("Bondai", "bondai.png", "logo--mark"),
+    ("Kinas", "kinas.svg", ""), ("Youmna", None, "wm wm--serif"), ("Rafraf", "rafraf.png", "logo--tall"),
+    ("Salis", "salis.png", "logo--tall"), ("Panda Voice-over", "panda.png", "logo--tall"), ("Denaj", "denaj.svg", ""),
     ("Trading Planner", None, "wm wm--serif"), ("Metro Defits", "metro.svg", "logo--mark"), ("Qeema Voice", None, "wm wm--ar"),
     ("UX Waves", None, "wm"),
 ]
