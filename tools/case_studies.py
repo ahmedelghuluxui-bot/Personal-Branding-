@@ -136,7 +136,7 @@ def nav(depth):
     return f'''<header class="nav" id="top">
     <div class="wrap nav__inner">
       <a href="{r}index.html" class="brand" aria-label="Ahmed El Ghul, home">
-        <span class="brand__mark"><img src="{r}assets/icon-light.svg" width="40" height="41" alt=""><span class="tooltip" role="tooltip">UX/UI Product Designer</span></span>
+        <span class="brand__mark"><img src="{r}assets/logo-mark-dark.svg" width="36" height="30" alt=""><span class="tooltip" role="tooltip">UX/UI Product Designer</span></span>
         <span class="brand__name">Ahmed El Ghul</span>
       </a>
       <nav aria-label="Main"><ul class="nav__links">
@@ -156,6 +156,7 @@ def head(title, desc, depth=1):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)} · Ahmed El Ghul</title>
   <meta name="description" content="{e(desc)}">
+  <link rel="icon" type="image/svg+xml" href="{r}assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="{r}assets/favicon-32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
@@ -204,7 +205,7 @@ FOOT = '''  <footer class="footer">
     <div class="wrap">
       <div class="footer__top">
         <div class="footer__brand">
-          <img src="../assets/icon-light.svg" width="56" height="58" alt="">
+          <img src="../assets/logo-mark-light.svg" width="56" height="46" alt="">
           <p class="footer__slogan">Every click,<br>considered.</p>
         </div>
         <nav class="footer__cols" aria-label="Footer">

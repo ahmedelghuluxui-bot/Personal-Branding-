@@ -278,7 +278,7 @@ button { font: inherit; }
 .footer { background: var(--ink); color: var(--paper); margin-top: -40px; padding: 120px 0 36px; }
 .footer__top { display: flex; justify-content: space-between; gap: 48px; flex-wrap: wrap; padding-bottom: 56px; border-bottom: 1px solid rgba(246,244,239,.12); }
 .footer__brand { display: grid; gap: 22px; }
-.footer__brand img { filter: invert(1) hue-rotate(180deg); }
+.footer__brand img { display: block; }
 .footer__slogan { font-size: clamp(40px, 5vw, 64px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
 .footer__cols { display: grid; grid-template-columns: repeat(3, minmax(120px, auto)); gap: 48px; }
 .footer__cols .label { color: rgba(246,244,239,.5); margin-bottom: 14px; }
