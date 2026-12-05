@@ -2,7 +2,7 @@
   // Year + Gaza clock
   const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
   const gt = document.getElementById('gaza-time');
-  const tick = () => { if (gt) gt.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Gaza' }).format(new Date()); };
+  const tick = () => { if (gt) gt.textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Gaza' }).format(new Date()); };
   tick(); setInterval(tick, 30000);
 
   // Sticky nav border
