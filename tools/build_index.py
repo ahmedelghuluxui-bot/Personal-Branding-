@@ -197,7 +197,7 @@ PAGE = f'''<!DOCTYPE html>
   <title>Ahmed El Ghul · UX/UI Product Designer</title>
   <meta name="description" content="Ahmed El Ghul is a UX/UI product designer who designs and tests mobile apps, websites and SaaS dashboards for teams in Saudi Arabia, the UAE, the US and Europe.">
   <meta property="og:title" content="Ahmed El Ghul · UX/UI Product Designer">
-  <meta property="og:description" content="Every click, considered. Product design for mobile apps, websites and SaaS dashboards.">
+  <meta property="og:description" content="Complex ideas. Simple screens. Product design for mobile apps, websites and SaaS dashboards.">
   <meta property="og:image" content="assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -236,7 +236,7 @@ PAGE = f'''<!DOCTYPE html>
     <section class="hero wrap">
       <div class="hero__copy">
         <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Now booking projects for January</p>
-        <h1 class="hero__title">Every click,<br><span class="hl">considered<i>.</i></span></h1>
+        <h1 class="hero__title">Complex ideas.<br><span class="hl">Simple screens<i>.</i></span></h1>
         <p class="hero__lead">I design apps, websites and dashboards that users get on the first try, and developers can build without guessing.</p>
         <div class="hero__ctas">
           <a href="#contact" class="btn btn--blue btn--lg">Start your project {icon("arrow", 20)}</a>
@@ -400,7 +400,7 @@ PAGE = f'''<!DOCTYPE html>
       <div class="footer__top">
         <div class="footer__brand">
           <img src="assets/logo-mark-light.svg" width="56" height="46" alt="">
-          <p class="footer__slogan">Every click,<br>considered.</p>
+          <p class="footer__slogan">Complex ideas.<br>Simple screens.</p>
         </div>
         <nav class="footer__cols" aria-label="Footer">
           <div><p class="label">Site</p><ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul></div>
