@@ -428,6 +428,8 @@ a.way:hover .way__go { opacity: 1; }
 /* Hero headline v2 */
 .hero__title .hl { color: var(--blue); }
 .hero__title .hl i { font-style: normal; color: var(--orange); }
+/* The clarity dot: the orange full stop that closes a key headline */
+.pt { font-style: normal; color: var(--orange); }
 .hero__title { font-size: clamp(52px, 7.4vw, 108px); line-height: .98; }
 .hero__lead { max-width: 34ch; }
 .client img[src$="qeema.png"] { filter: brightness(.6) saturate(1.4); }
