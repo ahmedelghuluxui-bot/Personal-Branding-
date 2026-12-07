@@ -156,8 +156,16 @@ def head(title, desc, depth=1):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)} · Ahmed El Ghul</title>
   <meta name="description" content="{e(desc)}">
-  <link rel="icon" type="image/svg+xml" href="{r}assets/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="{r}assets/favicon-32.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ahmed El Ghul">
+  <meta property="og:title" content="{e(title)} · Ahmed El Ghul">
+  <meta property="og:description" content="{e(desc)}">
+  <meta property="og:image" content="https://ahmedelghuluxui-bot.github.io/Personal-Branding-/assets/og.png?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{r}favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="{r}assets/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="{r}assets/favicon-32.png?v=2">
+  <link rel="apple-touch-icon" href="{r}assets/apple-touch-icon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{r}styles.css">

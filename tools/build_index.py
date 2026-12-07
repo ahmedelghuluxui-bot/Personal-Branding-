@@ -198,13 +198,18 @@ PAGE = f'''<!DOCTYPE html>
   <meta name="description" content="Ahmed El Ghul is a UX/UI product designer who designs and tests mobile apps, websites and SaaS dashboards for teams in Saudi Arabia, the UAE, the US and Europe.">
   <meta property="og:title" content="Ahmed El Ghul · UX/UI Product Designer">
   <meta property="og:description" content="Complex ideas. Simple screens. Product design for mobile apps, websites and SaaS dashboards.">
-  <meta property="og:image" content="assets/og.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ahmed El Ghul">
+  <meta property="og:url" content="https://ahmedelghuluxui-bot.github.io/Personal-Branding-/">
+  <meta property="og:image" content="https://ahmedelghuluxui-bot.github.io/Personal-Branding-/assets/og.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="twitter:image" content="https://ahmedelghuluxui-bot.github.io/Personal-Branding-/assets/og.png?v=2">
+  <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
